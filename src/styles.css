@@ -485,18 +485,6 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
 .legend-reading { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); color: var(--ink-soft); line-height: 1.4; animation: rise var(--t) var(--ease-out); }
 .legend-reading strong { color: var(--ink); }
 .legend-reading .link { align-self: flex-start; }
-.legend-species { list-style: none; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px solid var(--hair); }
-.legend-species li { animation: rise var(--t) var(--ease-out) backwards; }
-.legend-species li:nth-child(2) { animation-delay: 40ms; }
-.legend-species li:nth-child(3) { animation-delay: 80ms; }
-.legend-species li:nth-child(4) { animation-delay: 120ms; }
-.legend-species button { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 2px 4px; margin: 0 -4px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 13px; transition: background var(--t-fast) var(--ease); }
-.legend-species button:hover { background: var(--paper-2); }
-.legend-species .g { width: 26px; height: 26px; border-radius: 5px; overflow: hidden; background: var(--paper-2); flex: none; }
-.legend-species .g img { width: 100%; height: 100%; object-fit: cover; }
-.legend-species .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.legend-species .c { color: var(--muted); font-variant-numeric: tabular-nums; }
-.legend-filters { display: inline-flex !important; align-items: center; gap: 5px; }
 .btn.is-on { color: var(--accent); }
 .tabs-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin: 22px 0 8px; border-bottom: 1px solid var(--hair); }
 .tabs-row .options { flex-wrap: nowrap; overflow-x: auto; }

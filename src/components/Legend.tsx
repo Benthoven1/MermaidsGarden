@@ -3,15 +3,12 @@
 // Zones: which zones this view spans (the rest of the ramp dims), then, closer in, the zone under the
 //   centre, its frost dates and how many library plants are hardy there.
 // Soil: the modelled layer's scale, then, at street level, the measured soil under the centre.
-// Plants: how many species are recorded in view and the most recorded, with a link to each.
 import { useEffect, useState } from "react";
-import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Lens, SoilLayer } from "./MapView";
 import { SOIL_LAYERS, soilLegendUrl } from "./MapView";
 import { ALL_ZONES, FROST_DATES, fToC, zoneAt, zonesIn, type Zone } from "../lib/hardiness";
 import { soilAt, phLabel } from "../lib/soil";
-import { speciesCounts, type SpeciesCount, type InatTaxon } from "../lib/inat";
-import { activeFilterCount, buildInatParams, describeFilters, type PlantFilters } from "../lib/filters";
 import { PLANTS } from "../data/plants";
 
 export interface MapViewState {
@@ -24,24 +21,16 @@ export interface MapViewState {
   lon: number;
 }
 
-// The iNaturalist heat map's own ramp, as stepped swatches (data colours).
-const HEAT = ["#fff7bc", "#fee391", "#fec44f", "#fe9929", "#ec7014", "#cc4c02"]; // data-color
-
 interface Props {
   lens: Lens;
   soilLayer: SoilLayer;
-  filters: PlantFilters;
   view: MapViewState | null;
-  plantStatus: string | null;
-  onOpenFilters: () => void;
-  onOpenTaxon: (t: InatTaxon) => void;
   onPin: (lat: number, lon: number) => void;
 }
 
 type Reading =
   | { lens: "hardiness"; inView: Set<number>; here: Zone | null; span: [Zone, Zone] | null }
-  | { lens: "soil"; measured: { name: string; ph: number | null; texture: string | null; drainage: string | null } | null | "none" }
-  | { lens: "plants"; total: number; top: SpeciesCount[] };
+  | { lens: "soil"; measured: { name: string; ph: number | null; texture: string | null; drainage: string | null } | null | "none" };
 
 export default function Legend(p: Props) {
   const [open, setOpen] = useState(false);
@@ -68,16 +57,6 @@ export default function Legend(p: Props) {
           const r = await soilAt(v.lat, v.lon, ac.signal);
           const c = r?.components.find((x) => x.ph != null || x.texture != null);
           setReading({ lens: "soil", measured: c ? { name: c.name, ph: c.ph, texture: c.texture, drainage: c.drainage } : "none" });
-        } else {
-          const params = buildInatParams({ ...p.filters, lifespans: [] });
-          if (!params) return setReading({ lens: "plants", total: 0, top: [] });
-          params.set("nelat", String(v.north));
-          params.set("nelng", String(v.east));
-          params.set("swlat", String(v.south));
-          params.set("swlng", String(v.west));
-          params.set("per_page", "4");
-          const res = await speciesCounts(params, ac.signal);
-          setReading({ lens: "plants", total: res.total, top: res.results });
         }
       } catch {
         /* a reading is a bonus; the layer and legend still stand without it */
@@ -88,7 +67,7 @@ export default function Legend(p: Props) {
       window.clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.lens, p.soilLayer, key, JSON.stringify(p.filters)]);
+  }, [p.lens, p.soilLayer, key]);
 
   if (p.lens === "none") return null;
   const zoom = v?.zoom ?? 4;
@@ -125,7 +104,7 @@ export default function Legend(p: Props) {
         <div className="legend-note">2023 PRISM and Oregon State data. Not the official USDA Plant Hardiness Zone Map.</div>
       </>
     );
-  } else if (p.lens === "soil") {
+  } else {
     const info = SOIL_LAYERS[p.soilLayer];
     const url = soilLegendUrl(p.soilLayer);
     const r = reading?.lens === "soil" ? reading : null;
@@ -144,38 +123,6 @@ export default function Legend(p: Props) {
         )}
         {zoom >= 12 && m === "none" && <div className="legend-reading"><span>No measured soil under the centre (water, urban fill or unmapped).</span></div>}
         <div className="legend-note">{p.soilLayer === "survey" ? "USDA-NRCS SSURGO" : "ISRIC SoilGrids 250 m, modelled; survey outlines from USDA-NRCS SSURGO"}.</div>
-      </>
-    );
-  } else {
-    const r = reading?.lens === "plants" ? reading : null;
-    head = r ? `${r.total.toLocaleString()} ${p.filters.nativeOnly ? "native " : ""}species recorded in view` : describeFilters(p.filters);
-    body = (
-      <>
-        {zoom >= 13 ? <div className="legend-note">Each pin is one sighting.</div> : (
-          <>
-            <div className="legend-ramp" role="img" aria-label="Few records, light yellow, to many records, deep orange">
-              {HEAT.map((c) => <span key={c} style={{ background: c }} />)}
-            </div>
-            <div className="legend-ends"><span>Few records</span><span>Many</span></div>
-          </>
-        )}
-        {r && r.top.length > 0 && (
-          <ul className="legend-species">
-            {r.top.map((s) => (
-              <li key={s.taxon.id}>
-                <button onClick={() => p.onOpenTaxon(s.taxon)}>
-                  <span className="g">{s.taxon.photo && <img src={s.taxon.photo} alt="" />}</span>
-                  <span className="n cap">{s.taxon.commonName ?? s.taxon.name}</span>
-                  <span className="c">{s.count.toLocaleString()}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {p.plantStatus && <div className="legend-note">{p.plantStatus}</div>}
-        <button className="link legend-filters" onClick={p.onOpenFilters}>
-          <SlidersHorizontal size={14} strokeWidth={1.75} aria-hidden /> {activeFilterCount(p.filters) ? `Filters (${activeFilterCount(p.filters)})` : "Filter plants"}
-        </button>
       </>
     );
   }

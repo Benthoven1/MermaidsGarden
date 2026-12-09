@@ -104,17 +104,3 @@ export async function searchTaxa(q: string, signal?: AbortSignal): Promise<InatT
   );
   return json.results.map(toTaxon);
 }
-
-/** Heatmap tile URL template for Leaflet. */
-export function heatmapTiles(params: URLSearchParams): string {
-  const p = new URLSearchParams(params);
-  p.set("quality_grade", "research,needs_id");
-  return `${API}/colored_heatmap/{z}/{x}/{y}.png?${p}`;
-}
-
-/** Points tile URL template (individual observations at high zoom). */
-export function pointTiles(params: URLSearchParams): string {
-  const p = new URLSearchParams(params);
-  p.set("color", "#2e7d4f");
-  return `${API}/points/{z}/{x}/{y}.png?${p}`;
-}

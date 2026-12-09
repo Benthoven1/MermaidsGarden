@@ -8,8 +8,8 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 
 | | |
 |---|---|
-| **Explore** | Map, Satellite, Hybrid and Terrain base maps (and a dark map at night). Overlays: **USDA hardiness zones** (2023), **soil** (pH, clay, sand, organic carbon, or the SSURGO survey polygons), and **plants** (where wild plants are recorded). Each overlay changes with zoom (see below), and the legend reads the view as you move. Tap any point for its zone, frost dates, measured topsoil (texture, pH, drainage, organic matter) with a full horizon profile, and the native species recorded in that county. Right-click or long-press for more; every screen is a shareable link. |
-| **Filters** | The plant overlay and lists filter by **growth form** (trees, shrubs, herbs, grasses, vines, succulents), **lifespan and seasonal behavior** (annual, biennial, perennial; evergreen, deciduous; flowering, fruiting, leaf-out or fall color in a chosen month), and **botanical group** (flowering plants, monocots, orchids, conifers, ferns, lycophytes, mosses), plus a native-only switch. |
+| **Explore** | Map, Satellite, Hybrid and Terrain base maps (and a dark map at night). Overlays: **USDA hardiness zones** (2023) and **soil** (pH, clay, sand, organic carbon, or the SSURGO survey polygons). Each overlay changes with zoom (see below), and the legend reads the view as you move. Tap any point for its zone, frost dates, measured topsoil (texture, pH, drainage, organic matter) with a full horizon profile, and the native species recorded in that county. Right-click or long-press for more; every screen is a shareable link. |
+| **Filters** | The plant lists (recorded here, garden picks, library) filter by **growth form** (trees, shrubs, herbs, grasses, vines, succulents), **lifespan and seasonal behavior** (annual, biennial, perennial; evergreen, deciduous; flowering, fruiting, leaf-out or fall color in a chosen month), and **botanical group** (flowering plants, monocots, orchids, conifers, ferns, lycophytes, mosses), plus a native-only switch. |
 | **Identify** | Take a photo; an image classifier running in the browser names the plant. Candidates are re-ranked by how often each species is recorded in the county where the photo was taken, labeled by calibrated confidence, and led by the genus when only the genus is certain. Then they're paired with a care guide fitted to your zone. |
 | **Design** | A studio around one colour. Drag on the painter's (RYB) wheel, in shades, pure hues and tints, and the harmony arms swing to the partner hues while the partner plants gather on the wheel at their own colours. Readings say how the colour behaves in a garden: warm or cool, tint or shade, whether it stands out against leaves, harmony strength, months in colour, and what still reads at dusk. A 60·30·10 palette, a 12 ft border plan, a bloom calendar and the partner list follow, all linked: hover a plant anywhere and it lights everywhere. |
 | **Saved** | Places and plants saved in this browser; no account. |
@@ -17,8 +17,8 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 
 ## How each feature is computed
 
-- **Zoom.** Each overlay is built in stages, so zooming in reveals finer data instead of a bigger blur. The hardiness and soil colours step back as you zoom (full strength to zoom 7, half by zoom 14), and over the street and terrain maps they multiply into the map, so roads, parcels and labels stay legible. Soil adds the measured SSURGO map-unit outlines from zoom 13. Plants trade the heat map for individual sightings from zoom 13.
-- **The legend reads the view.** Zones: which zones the view spans (sampled on a 9×9 grid from the local lookup), the rest of the ramp dimmed; from zoom 7, the zone under the centre, its frost dates and how many library plants are hardy there. Soil: at street level, the measured soil under the centre (SSURGO). Plants: how many species are recorded in view and the four most recorded, each a link.
+- **Zoom.** Each overlay is built in stages, so zooming in reveals finer data instead of a bigger blur. The hardiness and soil colours step back as you zoom (full strength to zoom 7, half by zoom 14), and over the street and terrain maps they multiply into the map, so roads, parcels and labels stay legible. Soil adds the measured SSURGO map-unit outlines from zoom 13.
+- **The legend reads the view.** Zones: which zones the view spans (sampled on a 9×9 grid from the local lookup), the rest of the ramp dimmed; from zoom 7, the zone under the centre, its frost dates and how many library plants are hardy there. Soil: at street level, the measured soil under the centre (SSURGO).
 
 - **Hardiness zones** come from PRISM Climate Group / Oregon State University grids of the 1991–2020 average annual extreme minimum temperature, the source of the 2023 USDA map. `scripts/build_hardiness.py` turns them into map tiles and a compact lookup grid. The resampled layer is **not the official USDA Plant Hardiness Zone Map**, and the app says so.
 - **Soil at a point** comes from a live SQL query to USDA-NRCS Soil Data Access (SSURGO), which returns the surface horizon of the dominant components. Texture class is computed from the sand/silt/clay percentages with the USDA texture triangle. The soil map layers come from ISRIC SoilGrids (0–5 cm) and the SSURGO WMS.
@@ -95,7 +95,7 @@ npm run build && npm run preview
 npm run e2e
 ```
 
-`e2e` runs in a real browser against the build, on a desktop and an iPhone 13, across twelve screens. It checks:
+`e2e` runs in a real browser against the build, on a desktop and an iPhone 13, across eleven screens. It checks:
 
 - No serious or critical axe-core (WCAG 2 A/AA) violations.
 - At most one filled action per screen.
@@ -113,7 +113,7 @@ It needs Playwright (`npm i -D playwright && npx playwright install chromium`, o
 | PRISM Climate Group, Oregon State University | Hardiness zones | Public data; "not the official USDA map" disclaimer shown |
 | USDA-NRCS Soil Data Access / SSURGO | Point soil data, survey polygons | Public domain |
 | ISRIC SoilGrids | Soil property layers | CC BY 4.0 |
-| iNaturalist API | Native species, plant heat map, phenology, reference photos | Public API; photos carry their own licenses, shown in the app |
+| iNaturalist API | Native species, phenology, reference photos | Public API; photos carry their own licenses, shown in the app |
 | Royal Botanic Gardens, Kew: WCVP | Lifespan, growth form, US native status | CC BY 4.0 |
 | Pl@ntNet MobileNetV4 Hybrid-M (PlantCLEF 2024) | On-device photo ID (compressed copy in `public/models`) | Apache-2.0; see `public/models/NOTICE.txt` |
 | Esri ArcGIS Online basemaps | Map, satellite, labels, terrain | Esri terms of use; attribution shown |

@@ -1,4 +1,4 @@
-// The layer picker and the plant filters. Hick's law: the picker shows the base maps and the details;
+// The layer picker and the plant filters used by the place lists and the library. Hick's law: the picker shows the base maps and the details;
 // the options for a detail appear only once that detail is chosen.
 import { useState } from "react";
 import { ChevronDown, X } from "lucide-react";
@@ -21,7 +21,6 @@ export const BASES: { key: BaseStyle; label: string; thumb: string }[] = [
 export const LENS_OPTIONS: Option<Lens>[] = [
   { key: "hardiness", label: "Zones", icon: LENS_ICON.hardiness, hint: "USDA hardiness zones (2023 data)" },
   { key: "soil", label: "Soil", icon: LENS_ICON.soil, hint: "Soil pH, texture and carbon" },
-  { key: "plants", label: "Plants", icon: LENS_ICON.plants, hint: "Where plants are recorded" },
 ];
 
 interface PickerProps {
@@ -31,8 +30,6 @@ interface PickerProps {
   setLens: (l: Lens) => void;
   soilLayer: SoilLayer;
   setSoilLayer: (s: SoilLayer) => void;
-  filters: PlantFilters;
-  setFilters: (f: PlantFilters) => void;
   opacity: number;
   setOpacity: (o: number) => void;
   onClose: () => void;
@@ -62,12 +59,6 @@ export function LayerPicker(p: PickerProps) {
           <h3>Soil property</h3>
           <Options label="Soil property" size="s" options={soilOpts} value={p.soilLayer} onChange={p.setSoilLayer} />
           {p.soilLayer === "survey" && <p className="small muted">Survey outlines draw from street level (zoom 12) in. Tap one for its soil profile.</p>}
-        </>
-      )}
-      {p.lens === "plants" && (
-        <>
-          <h3>Which plants</h3>
-          <FilterPanel filters={p.filters} setFilters={p.setFilters} />
         </>
       )}
       {p.lens !== "none" && !(p.lens === "soil" && p.soilLayer === "survey") && (

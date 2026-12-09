@@ -3,7 +3,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 export type BaseStyle = "map" | "satellite" | "hybrid" | "terrain";
-export type Lens = "none" | "hardiness" | "soil" | "plants";
+export type Lens = "none" | "hardiness" | "soil";
 export type SoilLayer = "ph" | "clay" | "sand" | "soc" | "survey";
 
 export const SOIL_LAYERS: Record<SoilLayer, { label: string; wms?: { map: string; layer: string }; unit: string }> = {
@@ -26,8 +26,6 @@ interface Props {
   initialView: { lat: number; lon: number; zoom: number } | null;
   lens: Lens;
   soilLayer: SoilLayer;
-  plantTiles: string | null;
-  pointTiles?: string | null;
   opacity: number;
   marker: { lat: number; lon: number } | null;
   flyTo: { lat: number; lon: number; zoom?: number; key: number } | null;
@@ -135,7 +133,7 @@ export default function MapView(props: Props) {
 
   // Details: the overlay for the chosen lens. Each is built in zoom stages, so zooming in reveals finer data
   // rather than a bigger blur: hardiness turns from crisp cells to a soft wash, soil adds the measured survey
-  // outlines, plants trade the heat map for individual sightings.
+  // outlines.
   useEffect(() => {
     const m = map.current!;
     lensRef.current.forEach((l) => l.remove());
@@ -168,27 +166,17 @@ export default function MapView(props: Props) {
           attribution: "Soil survey: USDA-NRCS SSURGO",
         }),
       );
-    } else if (props.lens === "plants" && props.plantTiles) {
-      layers.push(
-        L.tileLayer(props.plantTiles, {
-          pane: "lens", opacity, maxZoom: 12, maxNativeZoom: 12,
-          attribution: 'Observations &copy; <a href="https://www.inaturalist.org">iNaturalist</a> contributors',
-        }),
-      );
-      if (props.pointTiles) {
-        layers.push(L.tileLayer(props.pointTiles, { pane: "lensTop", minZoom: 13, maxZoom: 20, maxNativeZoom: 19 }));
-      }
     }
     layers.forEach((l) => l.addTo(m));
     lensRef.current = layers;
-  }, [props.lens, props.soilLayer, props.plantTiles, props.pointTiles, props.opacity]);
+  }, [props.lens, props.soilLayer, props.opacity]);
 
   // As you zoom in, the lens steps back so streets, parcels and labels read through it.
   useEffect(() => {
     const m = map.current!;
     const pane = m.getPane("lens")!;
     const fade = (z: number) => {
-      const f = props.lens === "plants" ? 1 : z <= 7 ? 1 : z >= 14 ? 0.5 : 1 - ((z - 7) / 7) * 0.5;
+      const f = z <= 7 ? 1 : z >= 14 ? 0.5 : 1 - ((z - 7) / 7) * 0.5;
       pane.style.opacity = String(f);
       pane.classList.toggle("is-fine", z > 8);
     };

@@ -30,4 +30,4 @@ export const SEASON_OPTS = withIcons(SEASON_OPTIONS, SEASON_ICON);
 export const LIFE_OPTS = withIcons(LIFESPAN_OPTIONS, LIFE_ICON);
 
 /** The map's details: one glyph each, used in the lens bar, the layer picker and the legend. */
-export const LENS_ICON = { hardiness: Snowflake, soil: Mountain, plants: Flower2, none: Ban, sun: Sun } as const;
+export const LENS_ICON = { hardiness: Snowflake, soil: Mountain, none: Ban, sun: Sun } as const;

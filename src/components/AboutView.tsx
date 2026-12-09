@@ -7,7 +7,7 @@ const SOURCES: [string, string, string][] = [
   ["Hardiness zones", "PRISM Climate Group, Oregon State University: 1991 to 2020 average annual extreme minimum temperature, the data behind the 2023 USDA map. Resampled to about 1.8 km. Not the official USDA Plant Hardiness Zone Map.", "Public data"],
   ["Measured soil", "USDA-NRCS Soil Data Access, SSURGO: soil survey map units, components and surface horizons.", "Public domain"],
   ["Modelled soil", "ISRIC SoilGrids 250 m: pH, clay, sand and organic carbon in the top 5 cm.", "CC BY 4.0"],
-  ["Plant records", "iNaturalist: research-grade observations, species counts, phenology, the heat map, reference photos and summaries.", "Public API; each photo carries its own licence"],
+  ["Plant records", "iNaturalist: research-grade observations, species counts, phenology, reference photos and summaries.", "Public API; each photo carries its own licence"],
   ["Lifespan, growth form, US native status", "Royal Botanic Gardens, Kew: World Checklist of Vascular Plants.", "CC BY 4.0"],
   ["Photo identification", "Pl@ntNet MobileNetV4 Hybrid-M, trained on PlantCLEF 2024 (7,806 species). Runs on your device; compressed copy with notice in /models.", "Apache 2.0"],
   ["Base maps", "Esri ArcGIS Online: street, imagery, labels, topographic and dark canvas.", "Esri terms of use"],

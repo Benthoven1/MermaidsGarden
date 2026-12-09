@@ -44,7 +44,7 @@ export const DEFAULT_STATE: AppState = {
 
 const TABS: Tab[] = ["explore", "identify", "design", "library", "saved"];
 const BASES: BaseStyle[] = ["map", "satellite", "hybrid", "terrain"];
-const LENSES: Lens[] = ["none", "hardiness", "soil", "plants"];
+const LENSES: Lens[] = ["none", "hardiness", "soil"];
 const SOILS: SoilLayer[] = ["ph", "clay", "sand", "soc", "survey"];
 
 const num = (s: string | null) => (s == null || s === "" || Number.isNaN(Number(s)) ? null : Number(s));

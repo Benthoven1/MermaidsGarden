@@ -27,7 +27,6 @@ const SCREENS = [
   ["saved", "/?tab=saved"],
   ["about", "/?about=1"],
   ["soil", "/?lens=soil&v=41.6,-93.6,13"],
-  ["plants", "/?lens=plants&v=37.77,-122.42,11"],
 ];
 
 const audit = () => {

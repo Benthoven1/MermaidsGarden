@@ -19,9 +19,7 @@ import AboutView from "./components/AboutView";
 import SearchBar from "./components/SearchBar";
 import { PLANT_BY_ID, type Plant } from "./data/plants";
 import type { InatTaxon } from "./lib/inat";
-import { heatmapTiles, pointTiles } from "./lib/inat";
-import { buildInatParams, type PlantFilters, type LifespanLookup } from "./lib/filters";
-import { lifespanLookup } from "./lib/traits";
+import { type PlantFilters } from "./lib/filters";
 import { subjectFromPlant, type DesignSubject } from "./lib/design";
 import { analyze } from "./lib/color";
 import { decode, encode, isNavigation, type AppState, type Design, type Tab } from "./lib/url";
@@ -44,7 +42,7 @@ const TABS: { key: Tab; label: string; icon: typeof MapIcon }[] = [
 ];
 
 const SHORTCUTS: [string, string][] = [
-  ["/", "Search"], ["L", "Layers"], ["1  2  3", "Zones, soil, plants"], ["+  −", "Zoom, with the map focused"], ["Esc", "Close or go back"], ["?", "This list"],
+  ["/", "Search"], ["L", "Layers"], ["1  2", "Zones, soil"], ["+  −", "Zoom, with the map focused"], ["Esc", "Close or go back"], ["?", "This list"],
 ];
 
 function useIsPhone() {
@@ -141,7 +139,6 @@ function Shell() {
   const [flyTo, setFlyTo] = useState<{ lat: number; lon: number; zoom?: number; key: number } | null>(
     s.pin && !s.view ? { ...s.pin, zoom: 12, key: 0 } : null,
   );
-  const [lifespans, setLifespans] = useState<{ lookup: LifespanLookup | null; status: string | null }>({ lookup: null, status: null });
 
   // ---- Navigation ----
   const go = (tab: Tab) => {
@@ -244,36 +241,10 @@ function Shell() {
       else if (e.key === "l" || e.key === "L") setLayersOpen((v) => !v);
       else if (e.key === "1") setLens(s.lens === "hardiness" ? "none" : "hardiness");
       else if (e.key === "2") setLens(s.lens === "soil" ? "none" : "soil");
-      else if (e.key === "3") setLens(s.lens === "plants" ? "none" : "plants");
     };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
   });
-
-  // ---- Lifespan filter: classify the most recorded species in view, debounced on map moves. ----
-  const viewKey = view ? [view.north, view.south, view.east, view.west].map((v) => v.toFixed(2)).join() : "";
-  useEffect(() => {
-    if (s.lens !== "plants" || !s.filters.lifespans.length || !view) {
-      setLifespans({ lookup: null, status: null });
-      return;
-    }
-    const ac = new AbortController();
-    setLifespans((x) => ({ ...x, status: "Matching species in view to lifespan data" }));
-    const t = window.setTimeout(() => {
-      lifespanLookup({ north: view.north, south: view.south, east: view.east, west: view.west }, s.filters, ac.signal)
-        .then((lookup) => setLifespans({ lookup, status: `Lifespan, from Kew's checklist, applied to the ${lookup.classified} of ${lookup.sampled} most recorded species in view.` }))
-        .catch((e) => !ac.signal.aborted && setLifespans({ lookup: null, status: `${e instanceof Error ? e.message : "Lifespan lookup failed."} Lifespan filter not applied.` }));
-    }, 800);
-    return () => { ac.abort(); window.clearTimeout(t); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [s.lens, viewKey, JSON.stringify(s.filters)]);
-
-  const tiles = useMemo(() => {
-    if (s.lens !== "plants") return { heat: null, points: null };
-    const params = buildInatParams(s.filters, s.filters.lifespans.length ? lifespans.lookup ?? undefined : undefined);
-    return params ? { heat: heatmapTiles(params), points: pointTiles(params) } : { heat: null, points: null };
-  }, [s.lens, s.filters, lifespans.lookup]);
-  const plantStatus = s.lens === "plants" && !tiles.heat ? "No plants match this combination of filters." : lifespans.status;
 
   const subject = useMemo(() => subjectFrom(s.design, spot?.zone?.number), [s.design, spot?.zone?.number]);
 
@@ -362,7 +333,7 @@ function Shell() {
       )}
 
       <main className="map-wrap" aria-label="Map">
-        <MapView base={s.base} dark={dark} initialView={initialView} lens={s.lens} soilLayer={s.soil} plantTiles={tiles.heat} pointTiles={tiles.points}
+        <MapView base={s.base} dark={dark} initialView={initialView} lens={s.lens} soilLayer={s.soil}
           opacity={opacity} marker={s.pin} flyTo={flyTo} onPick={pick} onBounds={onBounds} onContextMenu={onMapMenu}
           onMap={(m) => { map.current = m; setMapReady(true); }} padBottom={phone ? Math.round(window.innerHeight * 0.5) : 0} />
         {s.lens !== "none" && <Crosshair className={`crosshair ${moving ? "is-on" : ""}`} strokeWidth={1.5} aria-hidden />}
@@ -389,12 +360,11 @@ function Shell() {
         </button>
         {layersOpen && (
           <LayerPicker base={s.base} setBase={(base: BaseStyle) => update({ base })} lens={s.lens} setLens={setLens}
-            soilLayer={s.soil} setSoilLayer={(soil: SoilLayer) => update({ soil })} filters={s.filters} setFilters={setFilters}
+            soilLayer={s.soil} setSoilLayer={(soil: SoilLayer) => update({ soil })}
             opacity={opacity} setOpacity={setOpacity} onClose={() => setLayersOpen(false)} />
         )}
         {!layersOpen && (
-          <Legend lens={s.lens} soilLayer={s.soil} filters={s.filters} view={view} plantStatus={plantStatus}
-            onOpenFilters={() => setLayersOpen(true)} onOpenTaxon={openTaxon} onPin={pick} />
+          <Legend lens={s.lens} soilLayer={s.soil} view={view} onPin={pick} />
         )}
       </main>
 
@@ -437,7 +407,7 @@ function Shell() {
 function Welcome({ onLocate, onAbout }: { onLocate: () => void; onAbout: () => void }) {
   const how: [typeof MapIcon, string, string][] = [
     [MapPin, "Any spot", "its hardiness zone, measured soil and the plants recorded there."],
-    [Snowflake, "Layers", "zones, soil or plants, filtered by form, lifespan, season and group; each sharpens as you zoom."],
+    [Snowflake, "Layers", "hardiness zones or soil; each sharpens as you zoom."],
     [Camera, "Identify", "a plant from a photo, ranked by what grows near you."],
     [Palette, "Design", "a colour harmony, partner plants and a border plan around any plant."],
   ];
