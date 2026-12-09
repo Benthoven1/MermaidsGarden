@@ -1,0 +1,2657 @@
+{
+ "taxa": {
+  "Angiospermae": {
+   "id": 47125,
+   "rank": "subphylum",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Liliopsida": {
+   "id": 47163,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125
+   ]
+  },
+  "Pinopsida": {
+   "id": 136329,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Cycadopsida": {
+   "id": 136336,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Gnetopsida": {
+   "id": 151883,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Ginkgoopsida": {
+   "id": 151882,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Polypodiopsida": {
+   "id": 121943,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Lycopodiopsida": {
+   "id": 47623,
+   "rank": "class",
+   "ancestors": [
+    48460,
+    47126,
+    211194
+   ]
+  },
+  "Bryophyta": {
+   "id": 311249,
+   "rank": "phylum",
+   "ancestors": [
+    48460,
+    47126
+   ]
+  },
+  "Marchantiophyta": {
+   "id": 64615,
+   "rank": "phylum",
+   "ancestors": [
+    48460,
+    47126
+   ]
+  },
+  "Anthocerotophyta": {
+   "id": 56327,
+   "rank": "phylum",
+   "ancestors": [
+    48460,
+    47126
+   ]
+  },
+  "Orchidaceae": {
+   "id": 47217,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47218
+   ]
+  },
+  "Abies": {
+   "id": 54262,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456299
+   ]
+  },
+  "Acer": {
+   "id": 47727,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47729,
+    58321
+   ]
+  },
+  "Aesculus": {
+   "id": 53350,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47729,
+    58321
+   ]
+  },
+  "Ailanthus": {
+   "id": 57280,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47729,
+    57279
+   ]
+  },
+  "Albizia": {
+   "id": 47451,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    373578,
+    521661
+   ]
+  },
+  "Alnus": {
+   "id": 53352,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49155
+   ]
+  },
+  "Arbutus": {
+   "id": 51047,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    571287
+   ]
+  },
+  "Betula": {
+   "id": 49156,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49155
+   ]
+  },
+  "Calocedrus": {
+   "id": 53727,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150915
+   ]
+  },
+  "Carpinus": {
+   "id": 54769,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49155
+   ]
+  },
+  "Carya": {
+   "id": 54788,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    54497
+   ]
+  },
+  "Castanea": {
+   "id": 49187,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    47852
+   ]
+  },
+  "Catalpa": {
+   "id": 50861,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    48377,
+    910649
+   ]
+  },
+  "Celtis": {
+   "id": 54858,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    53781
+   ]
+  },
+  "Cercis": {
+   "id": 48801,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    746804,
+    746816
+   ]
+  },
+  "Chamaecyparis": {
+   "id": 69757,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150915
+   ]
+  },
+  "Cladrastis": {
+   "id": 117431,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    746869
+   ]
+  },
+  "Diospyros": {
+   "id": 83434,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    71506
+   ]
+  },
+  "Fagus": {
+   "id": 49203,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    47852
+   ]
+  },
+  "Fraxinus": {
+   "id": 54806,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    47733
+   ]
+  },
+  "Ginkgo": {
+   "id": 64355,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    151882,
+    64353,
+    64354
+   ]
+  },
+  "Gleditsia": {
+   "id": 48498,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    324170
+   ]
+  },
+  "Gymnocladus": {
+   "id": 54799,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    324170
+   ]
+  },
+  "Halesia": {
+   "id": 157425,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    61874
+   ]
+  },
+  "Hesperocyparis": {
+   "id": 325545,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150915
+   ]
+  },
+  "Juglans": {
+   "id": 54495,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    54497
+   ]
+  },
+  "Larix": {
+   "id": 55571,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456301
+   ]
+  },
+  "Liquidambar": {
+   "id": 49661,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289,
+    71434
+   ]
+  },
+  "Liriodendron": {
+   "id": 53580,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    50898,
+    53581,
+    1529504
+   ]
+  },
+  "Maclura": {
+   "id": 58206,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    50998,
+    1529475
+   ]
+  },
+  "Magnolia": {
+   "id": 82096,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    50898,
+    53581,
+    1529505
+   ]
+  },
+  "Malus": {
+   "id": 54500,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Metasequoia": {
+   "id": 69152,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150916
+   ]
+  },
+  "Morus": {
+   "id": 56091,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    50998,
+    1529488
+   ]
+  },
+  "Nyssa": {
+   "id": 54804,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47195,
+    532720
+   ]
+  },
+  "Ostrya": {
+   "id": 54772,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49155
+   ]
+  },
+  "Oxydendrum": {
+   "id": 133355,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    919966
+   ]
+  },
+  "Parkinsonia": {
+   "id": 62834,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    324170
+   ]
+  },
+  "Paulownia": {
+   "id": 119794,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    71586
+   ]
+  },
+  "Persea": {
+   "id": 62848,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48808,
+    48809
+   ]
+  },
+  "Picea": {
+   "id": 63573,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456301
+   ]
+  },
+  "Pinus": {
+   "id": 47561,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456301
+   ]
+  },
+  "Platanus": {
+   "id": 49664,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    64516,
+    49663
+   ]
+  },
+  "Populus": {
+   "id": 47566,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    51820,
+    47567
+   ]
+  },
+  "Prosopis": {
+   "id": 48060,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    373578,
+    479698
+   ]
+  },
+  "Pseudotsuga": {
+   "id": 48257,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456301
+   ]
+  },
+  "Pyrus": {
+   "id": 58736,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Quercus": {
+   "id": 47851,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    47852
+   ]
+  },
+  "Robinia": {
+   "id": 56089,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    746912
+   ]
+  },
+  "Sabal": {
+   "id": 81805,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    48866,
+    48867,
+    475433,
+    785813
+   ]
+  },
+  "Sassafras": {
+   "id": 54796,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48808,
+    48809
+   ]
+  },
+  "Sequoia": {
+   "id": 47373,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150916
+   ]
+  },
+  "Sequoiadendron": {
+   "id": 59531,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150916
+   ]
+  },
+  "Sorbus": {
+   "id": 48582,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Taxodium": {
+   "id": 49667,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150918
+   ]
+  },
+  "Thuja": {
+   "id": 48253,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47374,
+    1150915
+   ]
+  },
+  "Tilia": {
+   "id": 54856,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48796,
+    48797,
+    924978
+   ]
+  },
+  "Triadica": {
+   "id": 72408,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    51820,
+    51821,
+    779191,
+    1244658
+   ]
+  },
+  "Tsuga": {
+   "id": 48255,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    136329,
+    47375,
+    47562,
+    1456299
+   ]
+  },
+  "Ulmus": {
+   "id": 53549,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    53548
+   ]
+  },
+  "Umbellularia": {
+   "id": 48810,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48808,
+    48809
+   ]
+  },
+  "Washingtonia": {
+   "id": 50185,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    48866,
+    48867,
+    475433,
+    785799
+   ]
+  },
+  "Eucalyptus": {
+   "id": 51815,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47791,
+    51816,
+    468848,
+    473531
+   ]
+  },
+  "Rhododendron": {
+   "id": 49487,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634911,
+    920521
+   ]
+  },
+  "Kalmia": {
+   "id": 49398,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634911,
+    920524
+   ]
+  },
+  "Vaccinium": {
+   "id": 48353,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    919967
+   ]
+  },
+  "Gaylussacia": {
+   "id": 48345,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    919967
+   ]
+  },
+  "Viburnum": {
+   "id": 54774,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    781703
+   ]
+  },
+  "Rosa": {
+   "id": 53438,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    415343,
+    922173
+   ]
+  },
+  "Rubus": {
+   "id": 47544,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    415343,
+    922171
+   ]
+  },
+  "Ribes": {
+   "id": 47130,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289,
+    47131
+   ]
+  },
+  "Ceanothus": {
+   "id": 49674,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    49041
+   ]
+  },
+  "Arctostaphylos": {
+   "id": 47179,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    571287
+   ]
+  },
+  "Larrea": {
+   "id": 68199,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    68220,
+    68207,
+    783666
+   ]
+  },
+  "Ericameria": {
+   "id": 57933,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    461542,
+    901804
+   ]
+  },
+  "Chrysothamnus": {
+   "id": 57965,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    461542,
+    972606
+   ]
+  },
+  "Purshia": {
+   "id": 60457,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    901675
+   ]
+  },
+  "Cercocarpus": {
+   "id": 52377,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    901675
+   ]
+  },
+  "Symphoricarpos": {
+   "id": 48528,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    48527,
+    345605
+   ]
+  },
+  "Spiraea": {
+   "id": 48681,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    922116
+   ]
+  },
+  "Physocarpus": {
+   "id": 57251,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    922114
+   ]
+  },
+  "Hydrangea": {
+   "id": 83157,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47195,
+    52469
+   ]
+  },
+  "Lindera": {
+   "id": 54794,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48808,
+    48809
+   ]
+  },
+  "Cephalanthus": {
+   "id": 52728,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47363,
+    47693,
+    788062,
+    777272
+   ]
+  },
+  "Sambucus": {
+   "id": 52689,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    781703
+   ]
+  },
+  "Corylus": {
+   "id": 53373,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49155
+   ]
+  },
+  "Hamamelis": {
+   "id": 51971,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289,
+    49660
+   ]
+  },
+  "Aronia": {
+   "id": 128799,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Clethra": {
+   "id": 48211,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    48212
+   ]
+  },
+  "Itea": {
+   "id": 83153,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289,
+    71545
+   ]
+  },
+  "Euonymus": {
+   "id": 47538,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47540,
+    47539
+   ]
+  },
+  "Berberis": {
+   "id": 58728,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48232,
+    49289,
+    923936,
+    923971
+   ]
+  },
+  "Ligustrum": {
+   "id": 69819,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    47733
+   ]
+  },
+  "Lantana": {
+   "id": 50334,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    49194,
+    936164
+   ]
+  },
+  "Callicarpa": {
+   "id": 49195,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    48623,
+    1270935
+   ]
+  },
+  "Baccharis": {
+   "id": 52111,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    461542,
+    902614
+   ]
+  },
+  "Morella": {
+   "id": 61040,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49035
+   ]
+  },
+  "Comptonia": {
+   "id": 121032,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47853,
+    49035
+   ]
+  },
+  "Leucothoe": {
+   "id": 72216,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    918346
+   ]
+  },
+  "Pieris": {
+   "id": 49706,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    919965
+   ]
+  },
+  "Gaultheria": {
+   "id": 48442,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    133387,
+    634914,
+    918346
+   ]
+  },
+  "Rhus": {
+   "id": 54765,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47729,
+    48874,
+    707807
+   ]
+  },
+  "Fallugia": {
+   "id": 72134,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    415343,
+    922105
+   ]
+  },
+  "Encelia": {
+   "id": 49338,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    605446,
+    960961
+   ]
+  },
+  "Frangula": {
+   "id": 53424,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    49041,
+    1256740
+   ]
+  },
+  "Cotoneaster": {
+   "id": 53376,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Pyracantha": {
+   "id": 54052,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Buxus": {
+   "id": 133400,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71277,
+    50318
+   ]
+  },
+  "Forsythia": {
+   "id": 60580,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    47733
+   ]
+  },
+  "Syringa": {
+   "id": 47732,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    47733
+   ]
+  },
+  "Philadelphus": {
+   "id": 52470,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47195,
+    52469
+   ]
+  },
+  "Weigela": {
+   "id": 153104,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    48527,
+    345604
+   ]
+  },
+  "Elaeagnus": {
+   "id": 64696,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    64695
+   ]
+  },
+  "Nandina": {
+   "id": 126547,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48232,
+    49289,
+    923999,
+    1605755
+   ]
+  },
+  "Fothergilla": {
+   "id": 131646,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289,
+    49660
+   ]
+  },
+  "Calycanthus": {
+   "id": 63974,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48808,
+    49118
+   ]
+  },
+  "Diervilla": {
+   "id": 52759,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    48527,
+    345604
+   ]
+  },
+  "Shepherdia": {
+   "id": 72359,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    64695
+   ]
+  },
+  "Amorpha": {
+   "id": 57357,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    737817
+   ]
+  },
+  "Holodiscus": {
+   "id": 53415,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    922116
+   ]
+  },
+  "Heteromeles": {
+   "id": 53408,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    723302
+   ]
+  },
+  "Garrya": {
+   "id": 53402,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    53400,
+    53401
+   ]
+  },
+  "Adenostoma": {
+   "id": 47147,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    47148,
+    922110,
+    922115
+   ]
+  },
+  "Ilex": {
+   "id": 53854,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71272,
+    53855
+   ]
+  },
+  "Hypericum": {
+   "id": 52761,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    51820,
+    71412,
+    858902
+   ]
+  },
+  "Ageratina": {
+   "id": 64116,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    153419,
+    901066
+   ]
+  },
+  "Fouquieria": {
+   "id": 49327,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47181,
+    49326
+   ]
+  },
+  "Krameria": {
+   "id": 58458,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    68220,
+    58457
+   ]
+  },
+  "Atriplex": {
+   "id": 58112,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47366,
+    52327,
+    518889,
+    518888
+   ]
+  },
+  "Vitis": {
+   "id": 60773,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71291,
+    50279
+   ]
+  },
+  "Parthenocissus": {
+   "id": 50280,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71291,
+    50279
+   ]
+  },
+  "Toxicodendron": {
+   "id": 51079,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47729,
+    48874,
+    707807
+   ]
+  },
+  "Clematis": {
+   "id": 49877,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48232,
+    48231,
+    746709,
+    746724
+   ]
+  },
+  "Campsis": {
+   "id": 72030,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    48377,
+    604091
+   ]
+  },
+  "Bignonia": {
+   "id": 67824,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48151,
+    48377,
+    859993
+   ]
+  },
+  "Wisteria": {
+   "id": 51267,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    973979
+   ]
+  },
+  "Hedera": {
+   "id": 55883,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48700,
+    52849,
+    525719
+   ]
+  },
+  "Celastrus": {
+   "id": 64539,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47540,
+    47539
+   ]
+  },
+  "Smilax": {
+   "id": 60748,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47329,
+    60747
+   ]
+  },
+  "Passiflora": {
+   "id": 51452,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    51820,
+    51451,
+    853017,
+    853019
+   ]
+  },
+  "Apios": {
+   "id": 119820,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    507503
+   ]
+  },
+  "Dioscorea": {
+   "id": 82692,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    51878,
+    71501
+   ]
+  },
+  "Gelsemium": {
+   "id": 83071,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47363,
+    71518
+   ]
+  },
+  "Menispermum": {
+   "id": 130899,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48232,
+    62992
+   ]
+  },
+  "Aristolochia": {
+   "id": 54464,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    60244,
+    52860,
+    958334
+   ]
+  },
+  "Mikania": {
+   "id": 83588,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47605,
+    47604,
+    632790,
+    153419,
+    901062
+   ]
+  },
+  "Echinocystis": {
+   "id": 48621,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71281,
+    48620,
+    1335673
+   ]
+  },
+  "Sicyos": {
+   "id": 117436,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71281,
+    48620,
+    1335673
+   ]
+  },
+  "Pueraria": {
+   "id": 62669,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47123,
+    47122,
+    507502,
+    507503,
+    974270
+   ]
+  },
+  "Bougainvillea": {
+   "id": 53804,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47366,
+    50256
+   ]
+  },
+  "Calystegia": {
+   "id": 56031,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48515,
+    52345,
+    1395312,
+    993825
+   ]
+  },
+  "Convolvulus": {
+   "id": 53022,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48515,
+    52345,
+    1395312,
+    993825
+   ]
+  },
+  "Humulus": {
+   "id": 53782,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47132,
+    53781
+   ]
+  },
+  "Ampelopsis": {
+   "id": 85462,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71291,
+    50279
+   ]
+  },
+  "Lonicera": {
+   "id": 51874,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48526,
+    48527,
+    345605
+   ]
+  },
+  "Ipomoea": {
+   "id": 52346,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    48515,
+    52345,
+    1395312,
+    993824
+   ]
+  },
+  "Poaceae": {
+   "id": 47434,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47162
+   ]
+  },
+  "Cyperaceae": {
+   "id": 47161,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47162
+   ]
+  },
+  "Juncaceae": {
+   "id": 52642,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47162
+   ]
+  },
+  "Typhaceae": {
+   "id": 48694,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47162
+   ]
+  },
+  "Cactaceae": {
+   "id": 47903,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47366
+   ]
+  },
+  "Crassulaceae": {
+   "id": 51890,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    71289
+   ]
+  },
+  "Aizoaceae": {
+   "id": 49320,
+   "rank": "family",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47124,
+    47366
+   ]
+  },
+  "Agave": {
+   "id": 50822,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47218,
+    47599,
+    194780
+   ]
+  },
+  "Yucca": {
+   "id": 47787,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47218,
+    47599,
+    194780
+   ]
+  },
+  "Hesperaloe": {
+   "id": 130740,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47218,
+    47599,
+    194780
+   ]
+  },
+  "Dasylirion": {
+   "id": 129371,
+   "rank": "genus",
+   "ancestors": [
+    48460,
+    47126,
+    211194,
+    47125,
+    47163,
+    47218,
+    47599,
+    508722,
+    1425950
+   ]
+  }
+ },
+ "groups": {
+  "angiosperms": [
+   "Angiospermae"
+  ],
+  "monocots": [
+   "Liliopsida"
+  ],
+  "conifers": [
+   "Pinopsida"
+  ],
+  "gymnosperms": [
+   "Pinopsida",
+   "Cycadopsida",
+   "Gnetopsida",
+   "Ginkgoopsida"
+  ],
+  "ferns": [
+   "Polypodiopsida"
+  ],
+  "lycophytes": [
+   "Lycopodiopsida"
+  ],
+  "bryophytes": [
+   "Bryophyta",
+   "Marchantiophyta",
+   "Anthocerotophyta"
+  ],
+  "orchids": [
+   "Orchidaceae"
+  ],
+  "trees": [
+   "Abies",
+   "Acer",
+   "Aesculus",
+   "Ailanthus",
+   "Albizia",
+   "Alnus",
+   "Arbutus",
+   "Betula",
+   "Calocedrus",
+   "Carpinus",
+   "Carya",
+   "Castanea",
+   "Catalpa",
+   "Celtis",
+   "Cercis",
+   "Chamaecyparis",
+   "Cladrastis",
+   "Diospyros",
+   "Fagus",
+   "Fraxinus",
+   "Ginkgo",
+   "Gleditsia",
+   "Gymnocladus",
+   "Halesia",
+   "Hesperocyparis",
+   "Juglans",
+   "Larix",
+   "Liquidambar",
+   "Liriodendron",
+   "Maclura",
+   "Magnolia",
+   "Malus",
+   "Metasequoia",
+   "Morus",
+   "Nyssa",
+   "Ostrya",
+   "Oxydendrum",
+   "Parkinsonia",
+   "Paulownia",
+   "Persea",
+   "Picea",
+   "Pinus",
+   "Platanus",
+   "Populus",
+   "Prosopis",
+   "Pseudotsuga",
+   "Pyrus",
+   "Quercus",
+   "Robinia",
+   "Sabal",
+   "Sassafras",
+   "Sequoia",
+   "Sequoiadendron",
+   "Sorbus",
+   "Taxodium",
+   "Thuja",
+   "Tilia",
+   "Triadica",
+   "Tsuga",
+   "Ulmus",
+   "Umbellularia",
+   "Washingtonia",
+   "Eucalyptus"
+  ],
+  "shrubs": [
+   "Rhododendron",
+   "Kalmia",
+   "Vaccinium",
+   "Gaylussacia",
+   "Viburnum",
+   "Rosa",
+   "Rubus",
+   "Ribes",
+   "Ceanothus",
+   "Arctostaphylos",
+   "Larrea",
+   "Ericameria",
+   "Chrysothamnus",
+   "Purshia",
+   "Cercocarpus",
+   "Symphoricarpos",
+   "Spiraea",
+   "Physocarpus",
+   "Hydrangea",
+   "Lindera",
+   "Cephalanthus",
+   "Sambucus",
+   "Corylus",
+   "Hamamelis",
+   "Aronia",
+   "Clethra",
+   "Itea",
+   "Euonymus",
+   "Berberis",
+   "Ligustrum",
+   "Lantana",
+   "Callicarpa",
+   "Baccharis",
+   "Morella",
+   "Comptonia",
+   "Leucothoe",
+   "Pieris",
+   "Gaultheria",
+   "Rhus",
+   "Fallugia",
+   "Encelia",
+   "Frangula",
+   "Cotoneaster",
+   "Pyracantha",
+   "Buxus",
+   "Forsythia",
+   "Syringa",
+   "Philadelphus",
+   "Weigela",
+   "Elaeagnus",
+   "Nandina",
+   "Fothergilla",
+   "Calycanthus",
+   "Diervilla",
+   "Shepherdia",
+   "Amorpha",
+   "Holodiscus",
+   "Heteromeles",
+   "Garrya",
+   "Adenostoma",
+   "Ilex",
+   "Hypericum",
+   "Ageratina",
+   "Fouquieria",
+   "Krameria",
+   "Atriplex"
+  ],
+  "vines": [
+   "Vitis",
+   "Parthenocissus",
+   "Toxicodendron",
+   "Clematis",
+   "Campsis",
+   "Bignonia",
+   "Wisteria",
+   "Hedera",
+   "Celastrus",
+   "Smilax",
+   "Passiflora",
+   "Apios",
+   "Dioscorea",
+   "Gelsemium",
+   "Menispermum",
+   "Aristolochia",
+   "Mikania",
+   "Echinocystis",
+   "Sicyos",
+   "Pueraria",
+   "Bougainvillea",
+   "Calystegia",
+   "Convolvulus",
+   "Humulus",
+   "Ampelopsis",
+   "Lonicera",
+   "Ipomoea"
+  ],
+  "graminoids": [
+   "Poaceae",
+   "Cyperaceae",
+   "Juncaceae",
+   "Typhaceae"
+  ],
+  "succulents": [
+   "Cactaceae",
+   "Crassulaceae",
+   "Aizoaceae",
+   "Agave",
+   "Yucca",
+   "Hesperaloe",
+   "Dasylirion"
+  ],
+  "deciduousConifers": [
+   "Larix",
+   "Taxodium",
+   "Metasequoia"
+  ],
+  "broadleafEvergreens": [
+   "Kalmia",
+   "Arctostaphylos",
+   "Arbutus",
+   "Umbellularia",
+   "Larrea",
+   "Heteromeles",
+   "Gaultheria",
+   "Leucothoe",
+   "Pieris",
+   "Buxus",
+   "Sabal",
+   "Washingtonia",
+   "Ceanothus",
+   "Persea",
+   "Gelsemium",
+   "Hedera",
+   "Ilex",
+   "Rhododendron",
+   "Magnolia",
+   "Morella",
+   "Nandina",
+   "Garrya",
+   "Adenostoma",
+   "Eucalyptus"
+  ]
+ }
+}
