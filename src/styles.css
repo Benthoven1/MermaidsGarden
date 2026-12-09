@@ -379,3 +379,8 @@ button.secondary { background: #e8efe4; color: var(--green); }
 .conf-bar { height: 6px; background: #eef0e8; border-radius: 3px; overflow: hidden; }
 .conf-bar span { display: block; height: 100%; background: var(--leaf); }
 .id-result .taxon-photo img { max-height: 240px; width: 100%; object-fit: cover; }
+.loc-line { margin: 10px 0 0; }
+.loc-line .spinner { vertical-align: -3px; margin-right: 4px; }
+button.link { background: none; border: 0; padding: 0; color: var(--leaf); text-decoration: underline; font: inherit; cursor: pointer; }
+.genus-banner { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #eef5ea; border: 1px solid #cfe3c8; }
+.genus-banner strong { font-size: 1.1rem; }

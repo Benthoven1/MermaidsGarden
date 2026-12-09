@@ -2,22 +2,23 @@
 // an image-classification model (Pl@ntNet's MobileNetV4, trained on PlantCLEF
 // 2024, Apache-2.0) scores the photo against 7,806 species, then we re-rank
 // using two published datasets: Kew's checklist of US flora and the species
-// recorded on iNaturalist near the user.
+// recorded on iNaturalist in the user's county.
 import * as ort from "onnxruntime-web/wasm";
 import { lifeformFor, type Lifeform } from "./traits";
-import { speciesCounts } from "./inat";
+import { placesAt, speciesCounts } from "./inat";
 
-
-// Pl@ntNet MobileNetV4 PlantCLEF 2024 (Apache-2.0), revision 119d3f3b on Hugging Face,
-// compressed from 50 MB to 15 MB by scripts/compress_model.py and served with the app.
-export const MODEL_URL = "/models/plantnet-mnv4s-pc24.onnx";
-export const MODEL_MB = 15;
+// Pl@ntNet MobileNetV4 Hybrid-M PlantCLEF 2024 (Apache-2.0), revision fea9046c on
+// Hugging Face, compressed from 79 MB to 30 MB by scripts/compress_model.py.
+export const MODEL_URL = "/models/plantnet-mnv4hm-pc24.onnx";
+export const MODEL_MB = 30;
 const SIZE = 512;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
-const CACHE = "mg-models-v2";
-// Free the space used by the earlier 50 MB model, if a visitor has it cached.
-if (typeof caches !== "undefined") caches.delete("mg-models-v1").catch(() => {});
+const CACHE = "mg-models-v3";
+// Free the space used by earlier model versions, if a visitor has them cached.
+if (typeof caches !== "undefined") for (const old of ["mg-models-v1", "mg-models-v2"]) caches.delete(old).catch(() => {});
+/** How many of the model's top guesses are re-ranked. */
+const POOL = 25;
 
 let sessionPromise: Promise<ort.InferenceSession> | null = null;
 let labelsPromise: Promise<string[]> | null = null;
@@ -92,66 +93,127 @@ export interface Candidate {
   name: string;
   /** Raw model probability. */
   modelScore: number;
-  /** After the location re-ranking, normalized over the candidates. */
+  /** After location re-ranking, normalized over the re-ranked pool. */
   score: number;
+  /** iNaturalist records of this species in the user's county (0 if none or no location). */
+  nearbyCount: number;
   seenNearby: boolean;
   lifeform: Lifeform | null;
 }
 
-export interface IdentifyOutput {
-  candidates: Candidate[];
-  usedLocation: boolean;
+export type Confidence = "very-likely" | "likely" | "possible";
+
+/**
+ * Labels calibrated on 320 iNaturalist photos of common US plants (see README):
+ * a combined score of 0.85+ was right about 90% of the time, 0.6-0.85 about 70%,
+ * and below that about half the time.
+ */
+export function confidence(score: number): Confidence {
+  return score >= 0.85 ? "very-likely" : score >= 0.6 ? "likely" : "possible";
 }
 
-export async function identify(
+export interface IdentifyOutput {
+  candidates: Candidate[];
+  /** The county used for ranking, if any. */
+  place: { id: number; name: string } | null;
+  /**
+   * Set when the species is uncertain but the genus is not: the top genus and
+   * its share of the combined score. On the test set, a genus share of 0.7+
+   * with a species score under 0.5 had the genus right every time.
+   */
+  genus: { name: string; share: number } | null;
+}
+
+/** The model's top guesses for one photo; re-rank them with rank(). */
+export interface Classification {
+  names: string[];
+  probs: number[];
+}
+
+/** Run the photo model. Slow part; do it once per photo. */
+export async function classify(
   file: Blob,
-  opts: { nearbyPlaceId?: number; onProgress?: (stage: "download" | "run", loaded?: number, total?: number) => void } = {},
-): Promise<IdentifyOutput> {
+  onProgress?: (stage: "download" | "run", loaded?: number, total?: number) => void,
+): Promise<Classification> {
   const [session, labels] = await Promise.all([
-    loadSession((l, t) => opts.onProgress?.("download", l, t)),
+    loadSession((l, t) => onProgress?.("download", l, t)),
     loadLabels(),
   ]);
-  opts.onProgress?.("run");
-  const input = await toTensor(file);
-  const out = await session.run({ [session.inputNames[0]]: input });
+  onProgress?.("run");
+  const out = await session.run({ [session.inputNames[0]]: await toTensor(file) });
   const logits = out[session.outputNames[0]].data as Float32Array;
-
-  // Softmax
   let max = -Infinity;
   for (const v of logits) max = Math.max(max, v);
   let sum = 0;
-  const probs = new Float32Array(logits.length);
+  const probs = new Float64Array(logits.length);
   for (let i = 0; i < logits.length; i++) sum += probs[i] = Math.exp(logits[i] - max);
-  const order = Array.from(probs.keys()).sort((a, b) => probs[b] - probs[a]).slice(0, 25);
+  const order = Array.from(probs.keys()).sort((a, b) => probs[b] - probs[a]).slice(0, POOL);
+  return { names: order.map((i) => labels[i]), probs: order.map((i) => probs[i] / sum) };
+}
 
-  // Species recorded near the user (county), for a location prior.
-  let nearby: Set<string> | null = null;
-  if (opts.nearbyPlaceId) {
+/**
+ * Location prior. Species recorded in the county get more weight the more often
+ * they are recorded; absence from a well-sampled county (300+ species) is strong
+ * evidence against. With no location, plants known in the US flora are favored.
+ */
+export function prior(count: number, inUS: boolean, place: { wellSampled: boolean } | null): number {
+  if (!place) return inUS ? 1 : 0.25;
+  if (count > 0) return 0.2 + 0.8 * Math.sqrt(Math.min(count, 50) / 50);
+  if (!inUS) return 0.03;
+  return place.wellSampled ? 0.1 : 0.3;
+}
+
+const nearbyCache = new Map<number, Promise<Map<string, number>>>();
+
+function countsFor(placeId: number) {
+  let p = nearbyCache.get(placeId);
+  if (!p) {
+    const params = new URLSearchParams({ place_id: String(placeId), taxon_id: "47126", per_page: "500", quality_grade: "research,needs_id" });
+    p = speciesCounts(params).then((r) => new Map(r.results.map((x) => [x.taxon.name, x.count])));
+    p.catch(() => nearbyCache.delete(placeId));
+    nearbyCache.set(placeId, p);
+  }
+  return p;
+}
+
+/** The iNaturalist county (or, failing that, state) containing a point. */
+export async function countyAt(lat: number, lon: number): Promise<{ id: number; name: string } | null> {
+  const places = await placesAt(lat, lon);
+  const pick = places.find((p) => p.adminLevel === 20) ?? places.find((p) => p.adminLevel === 10);
+  // "Story County, US, IA" -> "Story County, IA"
+  return pick ? { id: pick.id, name: pick.displayName.replace(/, US(?=,|$)/, "") } : null;
+}
+
+/** Re-rank the model's guesses for a place (or none). Fast; safe to call again when a location arrives. */
+export async function rank(c: Classification, place: { id: number; name: string } | null): Promise<IdentifyOutput> {
+  let counts: Map<string, number> | null = null;
+  if (place) {
     try {
-      const p = new URLSearchParams({ place_id: String(opts.nearbyPlaceId), taxon_id: "47126", per_page: "500", quality_grade: "research,needs_id" });
-      const res = await speciesCounts(p);
-      nearby = new Set(res.results.map((r) => r.taxon.name));
+      counts = await countsFor(place.id);
     } catch {
-      nearby = null;
+      counts = null;
     }
   }
-
+  const ctx = counts ? { wellSampled: counts.size >= 300 } : null;
   const raw = await Promise.all(
-    order.map(async (i) => {
-      const name = labels[i];
+    c.names.map(async (name, i) => {
       const lifeform = await lifeformFor(name);
-      const seenNearby = nearby?.has(name) ?? false;
-      // Prior: recorded near you > known in US flora > not known in the US.
-      // Absence from a well-sampled county (300+ species on record) is stronger evidence.
-      const wellSampled = (nearby?.size ?? 0) >= 300;
-      const prior = nearby ? (seenNearby ? 1 : lifeform ? (wellSampled ? 0.2 : 0.4) : 0.06) : lifeform ? 1 : 0.25;
-      return { name, modelScore: probs[i] / sum, adjusted: (probs[i] / sum) * prior, seenNearby, lifeform };
+      const nearbyCount = counts?.get(name) ?? 0;
+      return { name, modelScore: c.probs[i], adjusted: c.probs[i] * prior(nearbyCount, Boolean(lifeform), ctx), nearbyCount, lifeform };
     }),
   );
   const total = raw.reduce((a, r) => a + r.adjusted, 0) || 1;
-  const candidates = raw
-    .map((r) => ({ name: r.name, modelScore: r.modelScore, score: r.adjusted / total, seenNearby: r.seenNearby, lifeform: r.lifeform }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6);
-  return { candidates, usedLocation: Boolean(nearby) };
+  const all = raw
+    .map((r) => ({ name: r.name, modelScore: r.modelScore, score: r.adjusted / total, nearbyCount: r.nearbyCount, seenNearby: r.nearbyCount > 0, lifeform: r.lifeform }))
+    .sort((a, b) => b.score - a.score);
+
+  return { candidates: all.slice(0, 6), place: counts ? place : null, genus: genusCall(all) };
+}
+
+/** Lead with the genus when the species is uncertain (< 0.5) but the genus holds 0.7+ of the score. */
+export function genusCall(ranked: { name: string; score: number }[]): { name: string; share: number } | null {
+  if (!ranked.length || ranked[0].score >= 0.5) return null;
+  const g = ranked[0].name.split(" ")[0];
+  const share = ranked.filter((x) => x.name.split(" ")[0] === g).reduce((a, x) => a + x.score, 0);
+  return share >= 0.7 ? { name: g, share } : null;
 }

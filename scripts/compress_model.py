@@ -1,29 +1,35 @@
 #!/usr/bin/env python3
 """
-Shrink the Pl@ntNet MobileNetV4 PlantCLEF 2024 photo model (Apache-2.0) from
-50 MB to 15 MB for in-browser use, without changing how it computes.
+Shrink a Pl@ntNet MobileNetV4 PlantCLEF 2024 photo model (Apache-2.0) for
+in-browser use, without changing how it computes. The app ships Hybrid-M
+(79 MB -> 30 MB); Conv-S (50 MB -> 15 MB) is also supported.
 
-- Convolution weights (the feature extractor, ~2.5M params) are stored as
-  float16 and cast back to float32 when the model loads.
-- The species classifier (1280 x 7806 = ~10M params, 80% of the model) is
-  stored as int8 with one scale per species and dequantized on load.
+- Convolution weights (the feature extractor) are stored as float16 and cast
+  back to float32 when the model loads.
+- The species classifier (features x 7,806 species, ~10M params: 80% of
+  Conv-S) is stored as int8 with one scale per species and dequantized on load.
 
 All math still runs in float32, so it works on every ONNX Runtime backend.
-Tested on 320 iNaturalist photos of 80 common US species, it gives the same
-top answer as the original on 99.1% of photos, with identical top-1 accuracy
-(see README). Quantizing the convolutions to int8, or the classifier to int4,
-changed the top answer on 12-18% of photos, so neither is used.
+Tested on 320 iNaturalist photos of 80 common US species, the compressed
+models give the same top answer as the originals on 98.8% (Hybrid-M) and
+99.1% (Conv-S) of photos, with the same accuracy (see README). Quantizing
+the convolutions to int8, or the classifier to int4, changed the top answer
+on 12-18% of photos, so neither is used.
 
     pip install onnx numpy
-    curl -L -o model.onnx https://huggingface.co/PlantNet/mobilenetv4-conv-s-plantclef2024/resolve/119d3f3bf1ea7029e7248288b9ad5314fa02a0bc/onnx/model.onnx
-    python3 scripts/compress_model.py model.onnx public/models/plantnet-mnv4s-pc24.onnx
+    curl -L -o model.onnx https://huggingface.co/PlantNet/mobilenetv4-hybrid-m-plantclef2024/resolve/fea9046c9d25d1dee13c6c429560426670991352/onnx/model.onnx
+    python3 scripts/compress_model.py model.onnx public/models/plantnet-mnv4hm-pc24.onnx
 """
 import hashlib, sys
 import numpy as np
 import onnx
 from onnx import TensorProto, helper, numpy_helper
 
-SOURCE_SHA256 = "46cc7ef8d1321a2e1458bfc7e2fa07d808149a7ffc515f3ef09fbbac1d02ceeb"
+# The pinned Pl@ntNet releases this script was tested on.
+SOURCES = {
+    "301324bef838157b8d5b56a98ce90e1210125c3ff2a20a9ce93844e8989987a2": "mobilenetv4-hybrid-m-plantclef2024 @ fea9046c",
+    "46cc7ef8d1321a2e1458bfc7e2fa07d808149a7ffc515f3ef09fbbac1d02ceeb": "mobilenetv4-conv-s-plantclef2024 @ 119d3f3b",
+}
 
 
 def fp16_weight(name, arr):
@@ -42,8 +48,9 @@ def int8_per_row(name, arr):
 
 def main(src, dst):
     digest = hashlib.sha256(open(src, "rb").read()).hexdigest()
-    if digest != SOURCE_SHA256:
-        sys.exit(f"Unexpected source model (sha256 {digest}); expected the pinned Pl@ntNet release.")
+    if digest not in SOURCES:
+        sys.exit(f"Unexpected source model (sha256 {digest}); expected one of the pinned Pl@ntNet releases.")
+    print(f"source: {SOURCES[digest]}")
     model = onnx.load(src)
     g = model.graph
     inits = {i.name for i in g.initializer}

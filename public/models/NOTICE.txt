@@ -1,8 +1,8 @@
-plantnet-mnv4s-pc24.onnx
+plantnet-mnv4hm-pc24.onnx
 
-Derived from "PlantNet/mobilenetv4-conv-s-plantclef2024" by Pl@ntNet
-(https://huggingface.co/PlantNet/mobilenetv4-conv-s-plantclef2024,
-revision 119d3f3bf1ea7029e7248288b9ad5314fa02a0bc), licensed under the
+Derived from "PlantNet/mobilenetv4-hybrid-m-plantclef2024" by Pl@ntNet
+(https://huggingface.co/PlantNet/mobilenetv4-hybrid-m-plantclef2024,
+revision fea9046c9d25d1dee13c6c429560426670991352), licensed under the
 Apache License 2.0 (see LICENSE-plantnet-model.txt).
 
 Modifications: convolution weights stored as float16 and classifier weights

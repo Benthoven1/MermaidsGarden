@@ -52,19 +52,21 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
 export interface InatPlace {
   id: number;
   name: string;
+  /** e.g. "Story County, US, IA" */
+  displayName: string;
   adminLevel: number | null;
 }
 
 /** Smallest standard place (county, then state) containing the point. */
 export async function placesAt(lat: number, lon: number, signal?: AbortSignal): Promise<InatPlace[]> {
   const d = 0.0005;
-  const json = await get<{ results: { standard: { id: number; name: string; admin_level: number | null }[] } }>(
+  const json = await get<{ results: { standard: { id: number; name: string; display_name?: string; admin_level: number | null }[] } }>(
     `/places/nearby?nelat=${lat + d}&nelng=${lon + d}&swlat=${lat - d}&swlng=${lon - d}&per_page=20`,
     signal,
   );
   return json.results.standard
     .filter((p) => p.admin_level != null && p.admin_level >= 10)
-    .map((p) => ({ id: p.id, name: p.name, adminLevel: p.admin_level }))
+    .map((p) => ({ id: p.id, name: p.name, displayName: p.display_name ?? p.name, adminLevel: p.admin_level }))
     .sort((a, b) => (b.adminLevel ?? 0) - (a.adminLevel ?? 0));
 }
 

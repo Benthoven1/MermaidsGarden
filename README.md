@@ -10,7 +10,7 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 |---|---|
 | **Explore** | Map, Satellite, Hybrid and Terrain base maps. Overlays: **USDA hardiness zones** (2023), **soil** (pH, clay, sand, organic carbon, or the SSURGO survey polygons), and **plants** (a heat map of where wild plants are recorded). Tap any point for its zone, frost dates, measured topsoil (texture, pH, drainage, organic matter) with a full horizon profile, and the native species recorded in that county. |
 | **Filters** | The plant overlay and lists filter by **growth form** (trees, shrubs, herbs, grasses, vines, succulents), **lifespan and seasonal behavior** (annual, biennial, perennial; evergreen, deciduous; flowering, fruiting, leaf-out or fall color in a chosen month), and **botanical group** (flowering plants, monocots, orchids, conifers, ferns, lycophytes, mosses), plus a native-only switch. |
-| **Identify** | Take a photo; an image classifier running in the browser names the plant. Candidates are re-ranked by whether the species is recorded in your county and whether it grows in the US, then paired with a care guide fitted to your zone. |
+| **Identify** | Take a photo; an image classifier running in the browser names the plant. Candidates are re-ranked by how often each species is recorded in the county where the photo was taken, labeled by calibrated confidence, and led by the genus when only the genus is certain. Then they're paired with a care guide fitted to your zone. |
 | **Design** | Pick a plant (or a color) and get color harmonies on the painter's (RYB) wheel, companion plants that share its light, water, zone and bloom window, a layered bed plan with odd-numbered drifts, and a bloom calendar. |
 | **Plants** | A curated library of 129 garden plants (natives by region plus popular non-natives) with hardiness, sun, water, pH, soil, size, bloom colors and months. |
 
@@ -20,26 +20,44 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 - **Soil at a point** comes from a live SQL query to USDA-NRCS Soil Data Access (SSURGO), which returns the surface horizon of the dominant components. Texture class is computed from the sand/silt/clay percentages with the USDA texture triangle. The soil map layers come from ISRIC SoilGrids (0–5 cm) and the SSURGO WMS.
 - **Native plants** come from the iNaturalist species counts for the county, limited to research-grade records of taxa established as native.
 - **Filters** run as taxonomy set operations. Growth forms are genus lists resolved to iNaturalist taxon IDs, and botanical groups are exact clades. Within a category the choices combine as a union; across categories they combine as an intersection, using known ancestry (for example, trees ∩ cone-bearing = conifer genera). Seasonal states use iNaturalist phenology annotations for the chosen month. Lifespan isn't in iNaturalist, so the app takes the most-recorded species in view and classifies them with Kew's World Checklist of Vascular Plants.
-- **Photo identification** uses Pl@ntNet's MobileNetV4 model trained for PlantCLEF 2024 (7,806 species), run with ONNX Runtime Web. The model ships with the app, compressed from 50 MB to 15 MB (see below); it downloads on first use, is cached, and then works offline. Photos never leave the device. Location re-ranking uses iNaturalist county records and Kew's US checklist.
+- **Photo identification** uses Pl@ntNet's MobileNetV4 Hybrid-M model trained for PlantCLEF 2024 (7,806 species), run with ONNX Runtime Web. The model ships with the app, compressed from 79 MB to 30 MB (see below); it downloads on first use, is cached, and then works offline. Photos never leave the device.
+- **Location ranking** finds the county where the plant is, using the GPS tag in the photo, then the spot picked on the map, then the device's location. It weights each candidate by how often iNaturalist records it there. With no location, plants in Kew's US checklist are favored. The app ranks immediately and re-ranks if a slow GPS fix arrives later.
 - **Color theory** maps each bloom color onto the RYB wheel and scores companions by six schemes: complementary, split-complementary, analogous, triadic, monochromatic and neutral. It then filters companions by growing conditions and staggers bloom times.
+
+### Photo ID accuracy
+
+Measured on 320 iNaturalist photos of 80 common US species, all in the model's species list (`scripts/fetch_eval_photos.py`, `scripts/fetch_eval_counties.py`, `scripts/eval_photo_model.py`). For the county ranking, each photo is ranked with the plants recorded in its own county, minus the photo itself.
+
+| Setup | Right species first | Right species in the 6 shown | Right genus first |
+|---|---|---|---|
+| Previous: Conv-S model, no location | 36.9% | 72.8% | 53.8% |
+| Conv-S, county ranking | 59.7% | 81.2% | 69.7% |
+| **Shipped: Hybrid-M, county ranking** | **69.1%** | **91.9%** | **81.9%** |
+| Shipped model, no location available | 45.3% | 82.8% | 70.0% |
+| Pl@ntNet's large ViT-B model, county ranking (too heavy for phones) | 78.4% | 95.6% | 90.3% |
+
+**Confidence labels are calibrated on the same set.** Results scored 0.85 or higher ("Very likely") were right about 90% of the time; 0.6–0.85 ("Likely") about 70%; below that ("Possible match") about half the time. When the top species scored under 0.5 but its genus held 70% or more of the score, the genus was right in all 30 such photos, so the app leads with the genus in that case. Averaging each photo with its mirror image made no difference, so the app doesn't do it.
+
+With 320 photos, treat these figures as accurate to about ±5 points.
 
 ### Photo model compression
 
-The original model is 50 MB, and 80% of that is the final layer that maps image features to 7,806 species. `scripts/compress_model.py` stores that layer as 8-bit integers and the rest as 16-bit floats, while all the math still runs at full 32-bit precision. The result is 15 MB (13 MB gzipped). Tested on 320 iNaturalist photos of 80 common US species, all in the model's species list:
+80% of the original Conv-S model's 50 MB is the final layer that maps image features to 7,806 species. `scripts/compress_model.py` stores that layer as 8-bit integers and the convolutions as 16-bit floats, while all the math still runs at full 32-bit precision. The shipped Hybrid-M model goes from 79 MB to 30 MB and gives the same top answer as the original on 98.8% of test photos. Other options tested on Conv-S:
 
-| Model | Size | Correct #1 | Correct in top 5 | Same #1 as original | With the app's US ranking: #1 / in the 6 shown |
-|---|---|---|---|---|---|
-| Original (32-bit) | 49.9 MB | 28.7% | 59.4% | n/a | 36.9% / 72.8% |
-| **Shipped (16-bit body, 8-bit classifier)** | **15.1 MB** | **28.7%** | **58.1%** | **99.1%** | **37.2% / 72.8%** |
-| All 16-bit | 25.0 MB | 28.7% | 58.4% | 99.7% | n/a |
-| All 8-bit | 12.7 MB | 25.6% | 55.9% | 84.7% | n/a |
-| 16-bit body, 4-bit classifier | 11.3 MB | 28.1% | 57.2% | 87.5% | n/a |
+| Conv-S variant | Size | Correct #1 (model only) | Same #1 as original |
+|---|---|---|---|
+| Original (32-bit) | 49.9 MB | 28.7% | n/a |
+| 16-bit body, 8-bit classifier | 15.1 MB | 28.7% | 99.1% |
+| All 16-bit | 25.0 MB | 28.7% | 99.7% |
+| All 8-bit | 12.7 MB | 25.6% | 84.7% |
+| 16-bit body, 4-bit classifier | 11.3 MB | 28.1% | 87.5% |
 
-In ONNX Runtime Web the compressed model loads about 12× faster and takes about 13 ms longer per photo (86 vs. 73 ms on a laptop CPU).
+In ONNX Runtime Web (single-threaded, laptop CPU), Hybrid-M takes about 480 ms per photo against 165 ms for Conv-S; expect 1–2 seconds on a phone.
 
 ### Known limits
 
-- The photo model was trained mostly on European and widespread garden flora. About half of common US native species, many oaks and maples among them, are not in its label set, and it can confuse close relatives (in testing it put *Rudbeckia amplexicaulis* above *R. hirta*). The app shows several candidates and their match scores, and warns when confidence is low.
+- The photo model was trained mostly on European and widespread garden flora. About half of common US species, including red maple, white oak and flowering dogwood, aren't in its species list, so it can't name them; the accuracy figures above cover only species it knows. It also confuses close relatives (on one test photo it put *Rudbeckia amplexicaulis* above *R. hirta*), which the genus call and the list of alternatives are there to catch. Training on US photos is the way past this.
+- Some browsers strip the GPS tag from photos chosen from the library; the app then falls back to the map spot or device location.
 - iNaturalist data reflects where people record plants, not a full census.
 - Urban map units often have no soil lab data; the app says so and doesn't guess.
 
@@ -52,7 +70,7 @@ In ONNX Runtime Web the compressed model loads about 12× faster and takes about
 | ISRIC SoilGrids | Soil property layers | CC BY 4.0 |
 | iNaturalist API | Native species, plant heat map, phenology, reference photos | Public API; photos carry their own licenses, shown in the app |
 | Royal Botanic Gardens, Kew: WCVP | Lifespan, growth form, US native status | CC BY 4.0 |
-| Pl@ntNet MobileNetV4 (PlantCLEF 2024) | On-device photo ID (compressed copy in `public/models`) | Apache-2.0; see `public/models/NOTICE.txt` |
+| Pl@ntNet MobileNetV4 Hybrid-M (PlantCLEF 2024) | On-device photo ID (compressed copy in `public/models`) | Apache-2.0; see `public/models/NOTICE.txt` |
 | Esri ArcGIS Online basemaps | Map, satellite, labels, terrain | Esri terms of use; attribution shown |
 | OpenStreetMap Nominatim | Place search | ODbL; rate-limited to one request per second |
 
@@ -96,4 +114,4 @@ node scripts/build_taxa.mjs
 
 `public/data/plantnet-labels.json` is the class list of the Pl@ntNet model (species binomials in output order), taken from the model's Hugging Face repository (revision `119d3f3b`).
 
-`public/models/plantnet-mnv4s-pc24.onnx` is built from the original model with `scripts/compress_model.py` (instructions in the script).
+`public/models/plantnet-mnv4hm-pc24.onnx` is built from Pl@ntNet's Hybrid-M model with `scripts/compress_model.py` (instructions in the script).
