@@ -44,6 +44,8 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 
 ## Run it
 
+Step-by-step instructions for your computer or phone are in [RUNNING.md](RUNNING.md).
+
 ```bash
 npm install
 ```
