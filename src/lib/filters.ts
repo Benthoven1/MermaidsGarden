@@ -37,43 +37,42 @@ interface Option<K extends string> {
   key: K;
   label: string;
   hint: string;
-  icon: string;
 }
 
 export const GROWTH_FORMS: Option<GrowthFormKey>[] = [
-  { key: "trees", label: "Trees", hint: "Oaks, maples, pines and other tree genera", icon: "🌳" },
-  { key: "shrubs", label: "Shrubs", hint: "Woody plants with several stems", icon: "🌿" },
-  { key: "herbs", label: "Herbs & wildflowers", hint: "Non-woody flowering plants (forbs)", icon: "🌼" },
-  { key: "graminoids", label: "Grasses & sedges", hint: "Grasses, sedges, rushes, cattails", icon: "🌾" },
-  { key: "vines", label: "Vines", hint: "Climbing and trailing plants", icon: "🍇" },
-  { key: "succulents", label: "Cacti & succulents", hint: "Cacti, agaves, yuccas, stonecrops", icon: "🌵" },
+  { key: "trees", label: "Trees", hint: "Oaks, maples, pines and other tree genera" },
+  { key: "shrubs", label: "Shrubs", hint: "Woody plants with several stems" },
+  { key: "herbs", label: "Herbs & wildflowers", hint: "Non-woody flowering plants (forbs)" },
+  { key: "graminoids", label: "Grasses & sedges", hint: "Grasses, sedges, rushes, cattails" },
+  { key: "vines", label: "Vines", hint: "Climbing and trailing plants" },
+  { key: "succulents", label: "Cacti & succulents", hint: "Cacti, agaves, yuccas, stonecrops" },
 ];
 
 export const GROUPS_OPTIONS: Option<GroupKey>[] = [
-  { key: "flowering", label: "Flowering plants", hint: "Angiosperms: reproduce by flowers and seeds", icon: "🌸" },
-  { key: "monocots", label: "Monocots", hint: "Grasses, lilies, irises, orchids, palms", icon: "🌷" },
-  { key: "orchids", label: "Orchids", hint: "Orchidaceae", icon: "🪷" },
-  { key: "cone", label: "Conifers & cone-bearers", hint: "Gymnosperms: seeds in cones, no flowers", icon: "🌲" },
-  { key: "ferns", label: "Ferns", hint: "Reproduce by spores", icon: "🌱" },
-  { key: "lycophytes", label: "Club mosses", hint: "Lycophytes: ancient spore plants", icon: "🪴" },
-  { key: "mosses", label: "Mosses & liverworts", hint: "Bryophytes: no roots or vascular tissue", icon: "🟢" },
+  { key: "flowering", label: "Flowering plants", hint: "Angiosperms: reproduce by flowers and seeds" },
+  { key: "monocots", label: "Monocots", hint: "Grasses, lilies, irises, orchids, palms" },
+  { key: "orchids", label: "Orchids", hint: "Orchidaceae" },
+  { key: "cone", label: "Conifers & cone-bearers", hint: "Gymnosperms: seeds in cones, no flowers" },
+  { key: "ferns", label: "Ferns", hint: "Reproduce by spores" },
+  { key: "lycophytes", label: "Club mosses", hint: "Lycophytes: ancient spore plants" },
+  { key: "mosses", label: "Mosses & liverworts", hint: "Bryophytes: no roots or vascular tissue" },
 ];
 
 export const SEASON_OPTIONS: Option<SeasonKey>[] = [
-  { key: "flowering", label: "In flower", hint: "Observed with open flowers", icon: "🌺" },
-  { key: "budding", label: "In bud", hint: "Observed with flower buds", icon: "🫛" },
-  { key: "fruiting", label: "Fruit & seed", hint: "Observed with fruits or seeds", icon: "🍒" },
-  { key: "leafout", label: "Leafing out", hint: "Observed breaking leaf buds", icon: "🍃" },
-  { key: "fallcolor", label: "Fall color", hint: "Observed with colored leaves", icon: "🍁" },
-  { key: "leafless", label: "Dormant / leafless", hint: "Observed with no live leaves", icon: "🪵" },
-  { key: "evergreen", label: "Evergreen", hint: "Keeps leaves all year (conifers, broadleaf evergreens)", icon: "🎄" },
-  { key: "deciduous", label: "Deciduous", hint: "Woody plants that drop leaves in fall", icon: "🍂" },
+  { key: "flowering", label: "In flower", hint: "Observed with open flowers" },
+  { key: "budding", label: "In bud", hint: "Observed with flower buds" },
+  { key: "fruiting", label: "Fruit & seed", hint: "Observed with fruits or seeds" },
+  { key: "leafout", label: "Leafing out", hint: "Observed breaking leaf buds" },
+  { key: "fallcolor", label: "Fall color", hint: "Observed with colored leaves" },
+  { key: "leafless", label: "Dormant / leafless", hint: "Observed with no live leaves" },
+  { key: "evergreen", label: "Evergreen", hint: "Keeps leaves all year (conifers, broadleaf evergreens)" },
+  { key: "deciduous", label: "Deciduous", hint: "Woody plants that drop leaves in fall" },
 ];
 
 export const LIFESPAN_OPTIONS: Option<LifespanKey>[] = [
-  { key: "annual", label: "Annuals", hint: "Complete their life in one season", icon: "①" },
-  { key: "biennial", label: "Biennials", hint: "Leaves in year one, flower and die in year two", icon: "②" },
-  { key: "perennial", label: "Perennials", hint: "Live three years or more", icon: "∞" },
+  { key: "annual", label: "Annuals", hint: "Complete their life in one season" },
+  { key: "biennial", label: "Biennials", hint: "Leaves in year one, flower and die in year two" },
+  { key: "perennial", label: "Perennials", hint: "Live three years or more" },
 ];
 
 const WOODY_AND_OTHER = () => ids("trees", "shrubs", "vines", "graminoids", "succulents");

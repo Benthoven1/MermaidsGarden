@@ -8,13 +8,17 @@ It is a static web app (installable on a phone as a PWA). It needs **no API keys
 
 | | |
 |---|---|
-| **Explore** | Map, Satellite, Hybrid and Terrain base maps. Overlays: **USDA hardiness zones** (2023), **soil** (pH, clay, sand, organic carbon, or the SSURGO survey polygons), and **plants** (a heat map of where wild plants are recorded). Tap any point for its zone, frost dates, measured topsoil (texture, pH, drainage, organic matter) with a full horizon profile, and the native species recorded in that county. |
+| **Explore** | Map, Satellite, Hybrid and Terrain base maps (and a dark map at night). Overlays: **USDA hardiness zones** (2023), **soil** (pH, clay, sand, organic carbon, or the SSURGO survey polygons), and **plants** (where wild plants are recorded). Each overlay changes with zoom (see below), and the legend reads the view as you move. Tap any point for its zone, frost dates, measured topsoil (texture, pH, drainage, organic matter) with a full horizon profile, and the native species recorded in that county. Right-click or long-press for more; every screen is a shareable link. |
 | **Filters** | The plant overlay and lists filter by **growth form** (trees, shrubs, herbs, grasses, vines, succulents), **lifespan and seasonal behavior** (annual, biennial, perennial; evergreen, deciduous; flowering, fruiting, leaf-out or fall color in a chosen month), and **botanical group** (flowering plants, monocots, orchids, conifers, ferns, lycophytes, mosses), plus a native-only switch. |
 | **Identify** | Take a photo; an image classifier running in the browser names the plant. Candidates are re-ranked by how often each species is recorded in the county where the photo was taken, labeled by calibrated confidence, and led by the genus when only the genus is certain. Then they're paired with a care guide fitted to your zone. |
-| **Design** | Pick a plant (or a color) and get color harmonies on the painter's (RYB) wheel, companion plants that share its light, water, zone and bloom window, a layered bed plan with odd-numbered drifts, and a bloom calendar. |
+| **Design** | A studio around one colour. Drag on the painter's (RYB) wheel, in shades, pure hues and tints, and the harmony arms swing to the partner hues while the partner plants gather on the wheel at their own colours. Readings say how the colour behaves in a garden: warm or cool, tint or shade, whether it stands out against leaves, harmony strength, months in colour, and what still reads at dusk. A 60·30·10 palette, a 12 ft border plan, a bloom calendar and the partner list follow, all linked: hover a plant anywhere and it lights everywhere. |
+| **Saved** | Places and plants saved in this browser; no account. |
 | **Plants** | A curated library of 129 garden plants (natives by region plus popular non-natives) with hardiness, sun, water, pH, soil, size, bloom colors and months. |
 
 ## How each feature is computed
+
+- **Zoom.** Each overlay is built in stages, so zooming in reveals finer data instead of a bigger blur. The hardiness and soil colours step back as you zoom (full strength to zoom 7, half by zoom 14), and over the street and terrain maps they multiply into the map, so roads, parcels and labels stay legible. Soil adds the measured SSURGO map-unit outlines from zoom 13. Plants trade the heat map for individual sightings from zoom 13.
+- **The legend reads the view.** Zones: which zones the view spans (sampled on a 9×9 grid from the local lookup), the rest of the ramp dimmed; from zoom 7, the zone under the centre, its frost dates and how many library plants are hardy there. Soil: at street level, the measured soil under the centre (SSURGO). Plants: how many species are recorded in view and the four most recorded, each a link.
 
 - **Hardiness zones** come from PRISM Climate Group / Oregon State University grids of the 1991–2020 average annual extreme minimum temperature, the source of the 2023 USDA map. `scripts/build_hardiness.py` turns them into map tiles and a compact lookup grid. The resampled layer is **not the official USDA Plant Hardiness Zone Map**, and the app says so.
 - **Soil at a point** comes from a live SQL query to USDA-NRCS Soil Data Access (SSURGO), which returns the surface horizon of the dominant components. Texture class is computed from the sand/silt/clay percentages with the USDA texture triangle. The soil map layers come from ISRIC SoilGrids (0–5 cm) and the SSURGO WMS.
@@ -60,6 +64,47 @@ In ONNX Runtime Web (single-threaded, laptop CPU), Hybrid-M takes about 480 ms p
 - Some browsers strip the GPS tag from photos chosen from the library; the app then falls back to the map spot or device location.
 - iNaturalist data reflects where people record plants, not a full census.
 - Urban map units often have no soil lab data; the app says so and doesn't guess.
+
+## Design principles
+
+The interface follows the principles of the MulviumSOS design system, adapted for a map:
+
+- **Colour is meaning.** Paper and ink are the ground. One terracotta accent marks the chosen option, focus, and the single filled action on a screen. Green, amber and red mean good, watch and bad. Data (zones, soil, bloom colours) carries its own colours.
+- **Flat surfaces.** Separated by one tone step or a hairline. No shadows, gradients, pills, glows or tinted chips. A border appears only where it is the affordance (a field, a surface floating over the map).
+- **A screen answers one question first.** A place opens with one sentence (zone, soil, how many species), then figures as tiles, then lists as rows, then the full soil profile.
+- **Type.** Source Serif 4 names things; Work Sans does the rest.
+- **Motion.** Motion is applied by named principle in `src/styles.css`: staggered arrival, presses that give, a sheet with detents, rubber banding and follow-through, arcs for map flights, transitions (not keyframes) for state so motion can be interrupted, a bloom at the end of a save or a confident ID, and everything reduced when the system asks.
+- **Every chart has a menu** (right-click or ⋯): export SVG, export CSV, copy the data.
+- **Sourcing shows its working.** Data and sources (in the menu) lists every source and its terms.
+
+### The proof bar
+
+Each check exits non-zero on failure:
+
+```bash
+npm run check:design
+```
+
+`check:design` is a static check of the source. It looks for emoji used as icons, gradients, drop shadows, pill radii and hard-coded colours outside data.
+
+```bash
+npm run build && npm run preview
+```
+
+```bash
+npm run e2e
+```
+
+`e2e` runs in a real browser against the build, on a desktop and an iPhone 13, across twelve screens. It checks:
+
+- No serious or critical axe-core (WCAG 2 A/AA) violations.
+- At most one filled action per screen.
+- No headings ending in a period, no pills, no eyebrows, no emoji.
+- No console errors.
+- Deep links and Back work.
+- A tap on the map opens the place in under 400 ms.
+
+It needs Playwright (`npm i -D playwright && npx playwright install chromium`, once).
 
 ## Data sources and licenses
 

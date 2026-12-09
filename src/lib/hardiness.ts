@@ -100,3 +100,26 @@ export const FROST_DATES: Record<number, [string, string]> = {
   7: ["early Apr", "early Nov"], 8: ["late Mar", "mid Nov"], 9: ["mid Feb", "early Dec"],
   10: ["late Jan", "mid Dec"], 11: ["frost-free", "frost-free"], 12: ["frost-free", "frost-free"], 13: ["frost-free", "frost-free"],
 };
+
+/**
+ * The zones a map view spans: samples an n×n grid across the bounds and counts each half-zone.
+ * Cheap (the grid is local), so it can run on every map move.
+ */
+export async function zonesIn(b: { north: number; south: number; east: number; west: number }, n = 9): Promise<Map<number, number>> {
+  const { view, regions } = await loadGrid();
+  const counts = new Map<number, number>();
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const lat = b.south + ((b.north - b.south) * (i + 0.5)) / n;
+      const lon = b.west + ((b.east - b.west) * (j + 0.5)) / n;
+      for (const r of regions) {
+        const v = sample(view, r, lat, lon);
+        if (v) {
+          counts.set(v, (counts.get(v) ?? 0) + 1);
+          break;
+        }
+      }
+    }
+  }
+  return counts;
+}

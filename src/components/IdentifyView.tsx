@@ -6,16 +6,16 @@ import {
 import { photoLocation } from "../lib/exif";
 import { searchTaxa, taxonDetails } from "../lib/inat";
 import { PLANTS, type Plant } from "../data/plants";
-import { careGuide } from "../lib/care";
-import { subjectFromPlant, type DesignSubject } from "../lib/design";
 import { LIFESPAN_OPTIONS } from "../lib/filters";
+import type { Design } from "../lib/url";
 import type { SpotContext } from "./PlaceSheet";
 import ZoneBar from "./ZoneBar";
-import { Swatches } from "./PlantCard";
+import { BookOpen, Camera, ExternalLink, ImagePlus, LocateFixed, MapPin, Palette, TriangleAlert } from "lucide-react";
+import { bloom, Button, ErrorRow, Row, Swatches, ICON } from "../ui/kit";
 
 interface Props {
   spot: SpotContext | null;
-  onDesign: (s: DesignSubject) => void;
+  onDesign: (d: Design) => void;
   onOpenPlant: (p: Plant) => void;
 }
 
@@ -34,7 +34,7 @@ type Loc =
   | { kind: "unavailable"; reason: string };
 
 const SOURCE_LABEL: Record<LocSource, string> = { photo: "where the photo was taken", map: "the spot you picked on the map", device: "your current location" };
-const CONF_LABEL = { "very-likely": "Very likely", likely: "Likely", possible: "Possible match" };
+const CONF_LABEL = { "very-likely": "Very likely", likely: "Likely", possible: "Possible" };
 const CONF_CLASS = { "very-likely": "conf-high", likely: "conf-medium", possible: "conf-low" };
 const FORM_LABEL = { tree: "Tree", shrub: "Shrub", vine: "Vine / climber", herb: "Herb / wildflower", epiphyte: "Epiphyte" };
 
@@ -148,86 +148,87 @@ export default function IdentifyView({ spot, onDesign, onOpenPlant }: Props) {
   const out = status.kind === "done" ? status.out : null;
   const candidates = out?.candidates ?? [];
   const top = candidates[sel];
+  const pick = () => input.current?.click();
 
   return (
-    <div className="sheet-content identify">
-      <div className="sheet-head">
+    <article className="page identify" aria-label="Identify">
+      <header className="page-head">
         <div>
-          <h2>Identify a plant</h2>
-          <p className="muted small">
-            Runs on your device: no account, no key, and your photo never leaves your phone.
-            Results are ranked by the plants recorded where the photo was taken, so allow location when asked.
-          </p>
+          <h1>Identify</h1>
+          <p className="sub">On your device. No account, no key; the photo stays with you.</p>
         </div>
-      </div>
+      </header>
 
       <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-      <div className={`capture ${image ? "has-image" : ""}`} onClick={() => !busy && input.current?.click()} role="button" tabIndex={0}
-        onKeyDown={(e) => e.key === "Enter" && input.current?.click()}>
+      <div className={`capture ${image ? "has-image" : ""}`} onClick={() => !busy && !image && pick()} role={image ? undefined : "button"} tabIndex={image ? undefined : 0}
+        aria-label={image ? undefined : "Take or choose a photo"} onKeyDown={(e) => !image && (e.key === "Enter" || e.key === " ") && pick()}>
         {image ? <img src={image} alt="Your photo" /> : (
           <div className="capture-empty">
-            <span className="capture-icon">📷</span>
-            <strong>Take or choose a photo</strong>
-            <span className="muted small">Fill the frame with one plant; a flower or leaf close-up works best.</span>
-            {cached === false && <span className="muted small">First use downloads a {MODEL_MB} MB plant model (once).</span>}
+            <Camera size={30} strokeWidth={1.5} aria-hidden />
+            <strong>A flower or leaf, close up</strong>
+            <span>One plant filling the frame works best.</span>
+            {cached === false && <span>The first photo downloads a {MODEL_MB} MB plant model, once.</span>}
           </div>
         )}
         {status.kind === "download" && (
-          <div className="capture-busy column">
-            <span>Downloading plant model… {status.pct}%</span>
+          <div className="capture-busy">
+            <span>Downloading the plant model, {status.pct}%</span>
             <span className="progress"><span style={{ width: `${status.pct}%` }} /></span>
-            <span className="small">One-time download; it then works offline.</span>
+            <span className="small">Once only; it then works offline.</span>
           </div>
         )}
-        {status.kind === "run" && <div className="capture-busy"><span className="spinner" /> Identifying…</div>}
+        {status.kind === "run" && <div className="capture-busy"><span>Identifying</span><span className="progress"><span className="indeterminate" /></span></div>}
       </div>
-      {image && !busy && <button className="secondary wide" onClick={() => input.current?.click()}>Try another photo</button>}
-      {status.kind === "error" && <div className="callout warn">{status.message}</div>}
+      {!image && <Button primary wide icon={ImagePlus} onClick={pick}>Take or choose a photo</Button>}
+      {image && !busy && <Button wide icon={ImagePlus} onClick={pick}>Try another photo</Button>}
+      {status.kind === "error" && <ErrorRow message={status.message} />}
 
       {image && <LocationLine loc={loc} onUseMyLocation={classification ? useMyLocation : undefined} />}
 
       {out?.genus && sel === 0 && <GenusBanner genus={out.genus.name} share={out.genus.share} />}
-      {top && <Result c={top} spot={spot} onDesign={onDesign} onOpenPlant={onOpenPlant} hasGenus={Boolean(out?.genus) && sel === 0} />}
+      {top && <Result key={top.name} c={top} spot={spot} onDesign={onDesign} onOpenPlant={onOpenPlant} hasGenus={Boolean(out?.genus) && sel === 0} />}
 
       {candidates.length > 1 && (
         <>
           <h3>Other possibilities</h3>
-          <div className="alt-list">
-            {candidates.map((c, i) => i === sel ? null : (
-              <button key={c.name} className="alt" onClick={() => setSel(i)}>
-                <span className="alt-name"><em>{c.name}</em></span>
-                <span className="conf-bar"><span style={{ width: `${Math.max(3, c.score * 100)}%` }} /></span>
-                <span className="small muted">{Math.max(1, Math.round(c.score * 100))}%{c.seenNearby ? ` · ${c.nearbyCount} nearby` : ""}</span>
-              </button>
+          <ul className="rows">
+            {candidates.map((c, i) => (
+              <Row key={c.name} i={i} active={i === sel} onClick={() => setSel(i)}
+                title={<i>{c.name}</i>}
+                meta={c.seenNearby ? `${c.nearbyCount} records nearby` : "Not recorded nearby"}
+                figure={<><span className="meter"><span style={{ width: `${Math.max(3, c.score * 100)}%` }} /></span>{Math.max(1, Math.round(c.score * 100))}%</>} />
             ))}
-          </div>
+          </ul>
         </>
       )}
       {out && (
-        <p className="muted small">
+        <p className="small muted">
           Scores combine the photo match with how often each species is recorded {out.place ? `in ${out.place.name}` : "in the US"} (iNaturalist{out.place ? "" : " and Kew's US checklist"}).
-          Model: Pl@ntNet MobileNetV4 Hybrid-M (PlantCLEF 2024, 7,806 species); some US natives aren't in it.
-          Don't eat or handle a plant based on a photo ID.
+          Model: Pl@ntNet MobileNetV4 Hybrid-M, PlantCLEF 2024, 7,806 species; some US natives are not in it. Never eat or handle a plant on a photo ID.
         </p>
       )}
-    </div>
+    </article>
   );
 }
 
 function LocationLine({ loc, onUseMyLocation }: { loc: Loc; onUseMyLocation?: () => void }) {
-  if (loc.kind === "locating") return <p className="loc-line small muted"><span className="spinner small" /> Finding plants recorded near you…</p>;
+  if (loc.kind === "locating") return <p className="loc-line"><MapPin {...ICON} aria-hidden /><span>Finding the plants recorded near you</span></p>;
   if (loc.kind === "found") {
     return (
-      <p className="loc-line small">
-        📍 Ranked for <strong>{loc.place.name}</strong>, from {SOURCE_LABEL[loc.source]}.
-        {loc.source !== "device" && onUseMyLocation && <> <button className="link" onClick={onUseMyLocation}>Use my location instead</button></>}
+      <p className="loc-line">
+        <MapPin {...ICON} aria-hidden />
+        <span>Ranked for <strong>{loc.place.name}</strong>, from {SOURCE_LABEL[loc.source]}.
+          {loc.source !== "device" && onUseMyLocation && <> <button className="link" onClick={onUseMyLocation}>Use my location instead</button></>}</span>
       </p>
     );
   }
   return (
-    <div className="callout warn small">
-      <strong>No location, so results are less accurate.</strong> {loc.kind === "unavailable" ? loc.reason : ""} Knowing which plants grow nearby lifts accuracy a lot.
-      {onUseMyLocation && <div style={{ marginTop: 6 }}><button className="secondary" onClick={onUseMyLocation}>📍 Use my location</button></div>}
+    <div className="note t-watch">
+      <TriangleAlert {...ICON} aria-hidden />
+      <div>
+        <p><strong>No location, so results are less accurate.</strong> {loc.kind === "unavailable" ? loc.reason : ""} Knowing what grows nearby lifts accuracy a lot.</p>
+        {onUseMyLocation && <Button icon={LocateFixed} onClick={onUseMyLocation}>Use my location</Button>}
+      </div>
     </div>
   );
 }
@@ -243,20 +244,22 @@ function GenusBanner({ genus, share }: { genus: string; share: number }) {
     return () => ac.abort();
   }, [genus]);
   return (
-    <div className="genus-banner">
-      <span className="small muted">Genus · {Math.round(share * 100)}% likely</span>
+    <div className="genus">
+      <span>Genus, {Math.round(share * 100)}% likely</span>
       <strong className="cap">{common ? `${common} (${genus})` : genus}</strong>
-      <span className="small">The species is less certain. The best match is below; compare it with the other possibilities.</span>
+      <span>The species is less certain. Compare the best match below with the other possibilities.</span>
     </div>
   );
 }
 
-function Result({ c, spot, onDesign, onOpenPlant, hasGenus }: { c: Candidate; spot: SpotContext | null; onDesign: (s: DesignSubject) => void; onOpenPlant: (p: Plant) => void; hasGenus: boolean }) {
+function Result({ c, spot, onDesign, onOpenPlant, hasGenus }: { c: Candidate; spot: SpotContext | null; onDesign: (d: Design) => void; onOpenPlant: (p: Plant) => void; hasGenus: boolean }) {
   const [info, setInfo] = useState<{ common?: string; photo?: string; summary?: string; id?: number; attribution?: string } | null>(null);
-  const [color, setColor] = useState("#b5508f");
+  const [color, setColor] = useState("#b5508f"); // data-color: a starting flower colour
   const library = PLANTS.find((p) => p.scientific.toLowerCase() === c.name.toLowerCase());
   const relatives = library ? [] : PLANTS.filter((p) => p.scientific.split(" ")[0] === c.name.split(" ")[0]);
   const zone = spot?.zone?.number;
+  const head = useRef<HTMLDivElement>(null);
+  const conf = confidence(c.score);
 
   useEffect(() => {
     const ac = new AbortController();
@@ -272,69 +275,73 @@ function Result({ c, spot, onDesign, onOpenPlant, hasGenus }: { c: Candidate; sp
     return () => ac.abort();
   }, [c.name]);
 
-  const conf = confidence(c.score);
+  // Peak-end: a confident answer lands with a bloom.
+  useEffect(() => {
+    if (conf === "very-likely") bloom(head.current);
+  }, [conf, c.name]);
+
   const lowConfidence = c.score < 0.5 && !hasGenus;
   const common = library?.common ?? info?.common;
+  const form = c.lifeform?.form === "tree" || c.lifeform?.form === "shrub" ? c.lifeform.form : "herb";
 
   return (
-    <div className="id-result">
-      <div className="id-head">
+    <section aria-label="Best match">
+      <div className="result-head" ref={head}>
         <div>
           <h2 className="cap">{common ?? c.name}</h2>
           {common && <p className="sci">{c.name}</p>}
         </div>
-        <span className={`conf ${CONF_CLASS[conf]}`} title={`Combined score ${Math.round(c.score * 100)}% (photo match ${Math.round(c.modelScore * 100)}%)`}>
-          {CONF_LABEL[conf]} · {Math.round(c.score * 100)}%
+        <span className={`conf ${CONF_CLASS[conf]}`} title={`Photo match ${Math.round(c.modelScore * 100)}%`}>
+          {CONF_LABEL[conf]}<small>{Math.round(c.score * 100)}% combined</small>
         </span>
       </div>
-      {lowConfidence && <div className="callout warn">Low confidence. Try a sharper close-up of a flower or leaf, or compare with the other possibilities below.</div>}
+      <div className="states">
+        {c.seenNearby && <span className="state t-good">{c.nearbyCount} records nearby</span>}
+        {c.lifeform && (c.lifeform.nativeUS ? <span className="state t-good">Native to the US</span> : <span className="state t-watch">Introduced in the US</span>)}
+        {!c.lifeform && <span className="state">Not in Kew's US checklist</span>}
+        {c.lifeform?.form && <span className="state">{FORM_LABEL[c.lifeform.form]}</span>}
+        {c.lifeform?.lifespans.map((l) => <span key={l} className="state">{LIFESPAN_OPTIONS.find((o) => o.key === l)?.label.replace(/s$/, "")}</span>)}
+      </div>
+      {lowConfidence && <div className="note t-watch"><TriangleAlert {...ICON} aria-hidden /><p>Low confidence. Try a sharper close-up of a flower or leaf, or compare the other possibilities.</p></div>}
+      {library?.invasive && <div className="note t-bad"><TriangleAlert {...ICON} aria-hidden /><p>{library.invasive}</p></div>}
+
+      <div className="actions">
+        {library && <Button primary icon={Palette} onClick={() => onDesign({ plant: library.id })}>Design with it</Button>}
+        {library && <Button icon={BookOpen} onClick={() => onOpenPlant(library)}>Care guide</Button>}
+        {info?.id && <a className="btn" href={`https://www.inaturalist.org/taxa/${info.id}`} target="_blank" rel="noreferrer"><ExternalLink {...ICON} aria-hidden /><span>iNaturalist</span></a>}
+      </div>
+
       {info?.photo && (
-        <figure className="taxon-photo">
+        <figure className="photo">
           <img src={info.photo} alt={`Reference photo of ${common ?? c.name}`} />
-          <figcaption>Reference photo · {info.attribution}</figcaption>
+          <figcaption>Reference photo, {info.attribution}</figcaption>
         </figure>
       )}
-      <div className="badges">
-        {c.seenNearby && <span className="tag ok">Recorded near you ({c.nearbyCount}×)</span>}
-        {c.lifeform && (c.lifeform.nativeUS ? <span className="tag native">Native to the US</span> : <span className="tag warn">Introduced in the US</span>)}
-        {!c.lifeform && <span className="tag">Not in Kew's US checklist</span>}
-        {c.lifeform?.form && <span className="tag">{FORM_LABEL[c.lifeform.form]}</span>}
-        {c.lifeform?.lifespans.map((l) => <span key={l} className="tag">{LIFESPAN_OPTIONS.find((o) => o.key === l)?.label.replace(/s$/, "")}</span>)}
-      </div>
-      {library?.invasive && <div className="callout warn">⚠ {library.invasive}</div>}
-      {info?.summary && <p className="small">{info.summary.length > 420 ? info.summary.slice(0, 420).replace(/\s\S*$/, "") + "…" : info.summary}</p>}
-      {info?.id && <p className="small"><a href={`https://www.inaturalist.org/taxa/${info.id}`} target="_blank" rel="noreferrer">More on iNaturalist</a></p>}
+      {info?.summary && <p className="prose">{info.summary.length > 420 ? info.summary.slice(0, 420).replace(/\s\S*$/, "") + "…" : info.summary}</p>}
 
       {library ? (
         <>
           <h3>Hardiness</h3>
           <ZoneBar min={library.zones[0]} max={library.zones[1]} here={zone} />
-          <button className="primary wide" onClick={() => onDesign(subjectFromPlant(library))}>🎨 Design a garden with it</button>
-          <h3>Care guide <Swatches colors={library.colors} /></h3>
-          <div className="care">
-            {careGuide(library, zone).map((s) => (
-              <div key={s.title} className="care-row"><h4>{s.title}</h4><p>{s.text}</p></div>
-            ))}
-          </div>
         </>
       ) : (
-        <div className="callout">
-          <p><strong>Not in our curated care library yet.</strong> {relatives.length ? "Related plants we do cover:" : "Pick its main color to find planting partners:"}</p>
+        <>
+          <h3>Design with it</h3>
           {relatives.length > 0 && (
-            <div className="chips">{relatives.map((p) => <button key={p.id} className="chip" onClick={() => onOpenPlant(p)}><Swatches colors={p.colors.slice(0, 1)} /> {p.common}</button>)}</div>
+            <>
+              <p className="small muted">Not in the care library. Its relatives are:</p>
+              <ul className="rows">
+                {relatives.map((p, i) => <Row key={p.id} i={i} onClick={() => onOpenPlant(p)} glyph={<Swatches colors={p.colors.slice(0, 2)} size={13} />} title={p.common} meta={<i>{p.scientific}</i>} />)}
+              </ul>
+            </>
           )}
-          <div className="row" style={{ marginTop: 8 }}>
-            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Plant color" />
-            <button className="primary" onClick={() => onDesign({
-              name: common ?? c.name, scientific: c.name, colors: [{ name: "chosen color", hex: color }], months: [],
-              sun: ["full", "part"], water: "medium", zones: zone ? [zone, zone] : [3, 9], ph: [5.5, 7.5],
-              height: c.lifeform?.form === "tree" ? [15, 40] : c.lifeform?.form === "shrub" ? [4, 8] : [1.5, 3],
-              spread: c.lifeform?.form === "tree" ? [15, 30] : c.lifeform?.form === "shrub" ? [4, 6] : [1, 2],
-              woody: c.lifeform?.form === "tree" || c.lifeform?.form === "shrub",
-            })}>🎨 Find color partners</button>
+          <p className="small muted">Choose its main colour to find planting partners.</p>
+          <div className="color-pick">
+            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Main flower or foliage colour" />
+            <Button primary icon={Palette} onClick={() => onDesign({ hex: color, name: common ?? c.name, scientific: c.name, form })}>Find colour partners</Button>
           </div>
-        </div>
+        </>
       )}
-    </div>
+    </section>
   );
 }
