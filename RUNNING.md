@@ -59,7 +59,7 @@ On a plain `http://` network address, phone browsers turn off some features:
 |---|---|
 | Map, layers, filters, soil, zones | "Use my location" (search for a place instead) |
 | Photo ID (camera or photo library) | Offline mode and installing as an app |
-| Design studio, plant library | Keeping the 50 MB photo model between visits (it downloads again each visit) |
+| Design studio, plant library | Keeping the 15 MB photo model between visits (it downloads again each visit) |
 
 ### Option B: full app experience (HTTPS)
 
@@ -78,7 +78,7 @@ To install it on your phone:
 
 ## Good to know
 
-- **The first photo ID downloads a 50 MB model** from Hugging Face, so use Wi-Fi. Over HTTPS it's cached afterwards and works offline.
+- **The first photo ID downloads a 15 MB model** from the app's own server. Over HTTPS it's cached afterwards and works offline.
 - **The app needs internet** for map tiles, soil lookups and plant records. It calls only free, keyless public services.
 - **Run the tests** with `npm test`.
 - **"Found another Vite dev process"** means a dev server is already running for this folder. Stop it (Ctrl+C in its terminal) or use the address it's already serving.

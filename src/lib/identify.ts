@@ -8,13 +8,16 @@ import { lifeformFor, type Lifeform } from "./traits";
 import { speciesCounts } from "./inat";
 
 
-const REVISION = "119d3f3bf1ea7029e7248288b9ad5314fa02a0bc";
-export const MODEL_URL = `https://huggingface.co/PlantNet/mobilenetv4-conv-s-plantclef2024/resolve/${REVISION}/onnx/model.onnx`;
-export const MODEL_MB = 50;
+// Pl@ntNet MobileNetV4 PlantCLEF 2024 (Apache-2.0), revision 119d3f3b on Hugging Face,
+// compressed from 50 MB to 15 MB by scripts/compress_model.py and served with the app.
+export const MODEL_URL = "/models/plantnet-mnv4s-pc24.onnx";
+export const MODEL_MB = 15;
 const SIZE = 512;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
-const CACHE = "mg-models-v1";
+const CACHE = "mg-models-v2";
+// Free the space used by the earlier 50 MB model, if a visitor has it cached.
+if (typeof caches !== "undefined") caches.delete("mg-models-v1").catch(() => {});
 
 let sessionPromise: Promise<ort.InferenceSession> | null = null;
 let labelsPromise: Promise<string[]> | null = null;

@@ -1,0 +1,11 @@
+plantnet-mnv4s-pc24.onnx
+
+Derived from "PlantNet/mobilenetv4-conv-s-plantclef2024" by Pl@ntNet
+(https://huggingface.co/PlantNet/mobilenetv4-conv-s-plantclef2024,
+revision 119d3f3bf1ea7029e7248288b9ad5314fa02a0bc), licensed under the
+Apache License 2.0 (see LICENSE-plantnet-model.txt).
+
+Modifications: convolution weights stored as float16 and classifier weights
+stored as per-class int8, each converted back to float32 when the model loads
+(scripts/compress_model.py). The network architecture and computation are
+otherwise unchanged.
